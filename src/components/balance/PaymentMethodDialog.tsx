@@ -86,38 +86,40 @@ export function PaymentMethodDialog({ isOpen, onOpenChange, amountUSD, onConfirm
             <span className="sr-only">Close</span>
         </Button>
         
-        <ScrollArea className="flex-1 min-h-0">
-          <div className="space-y-3 p-4 sm:p-6 pt-2">
-            {paymentOptions.map((option) => (
-              <button
-                key={option.name}
-                onClick={() => option.enabled && onConfirm(option.name)}
-                disabled={!option.enabled}
-                className="w-full text-left p-4 flex items-center gap-4 rounded-lg border bg-card hover:bg-muted/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
-              >
-                <div className="flex-shrink-0">
-                    <option.icon className={`h-6 w-6 ${option.iconColor}`} />
-                </div>
-                <div className="flex-1">
-                  <p className="font-semibold text-card-foreground">{option.name}</p>
-                  <div className="text-xs text-muted-foreground flex items-center gap-x-2 flex-wrap">
-                      {option.details.split(', ').map((detail, i) => (
-                          <span key={i} className="flex items-center gap-1">
-                            {detail === 'Swig Master' && <SwigMasterIcon className="h-3 w-3" />}
-                            {detail}
-                          </span>
-                      ))}
-                  </div>
-                </div>
-                {option.enabled && (
+        <div className="flex-1 min-h-0">
+            <ScrollArea className="h-full">
+              <div className="space-y-3 p-4 sm:p-6 pt-2">
+                {paymentOptions.map((option) => (
+                  <button
+                    key={option.name}
+                    onClick={() => option.enabled && onConfirm(option.name)}
+                    disabled={!option.enabled}
+                    className="w-full text-left p-4 flex items-center gap-4 rounded-lg border bg-card hover:bg-muted/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                  >
                     <div className="flex-shrink-0">
-                        <span className="text-sm font-semibold text-primary">{translations.payNow} &rarr;</span>
+                        <option.icon className={`h-6 w-6 ${option.iconColor}`} />
                     </div>
-                )}
-              </button>
-            ))}
-          </div>
-        </ScrollArea>
+                    <div className="flex-1">
+                      <p className="font-semibold text-card-foreground">{option.name}</p>
+                      <div className="text-xs text-muted-foreground flex items-center gap-x-2 flex-wrap">
+                          {option.details.split(', ').map((detail, i) => (
+                              <span key={i} className="flex items-center gap-1">
+                                {detail === 'Swig Master' && <SwigMasterIcon className="h-3 w-3" />}
+                                {detail}
+                              </span>
+                          ))}
+                      </div>
+                    </div>
+                    {option.enabled && (
+                        <div className="flex-shrink-0">
+                            <span className="text-sm font-semibold text-primary">{translations.payNow} &rarr;</span>
+                        </div>
+                    )}
+                  </button>
+                ))}
+              </div>
+            </ScrollArea>
+        </div>
         
         <DialogFooter className="p-4 sm:p-6 border-t bg-background/80 backdrop-blur-sm flex-shrink-0">
           <Button variant="outline" className="w-full" onClick={() => onOpenChange(false)}>
