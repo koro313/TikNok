@@ -68,27 +68,16 @@ export function PaymentMethodDialog({ isOpen, onOpenChange, amountUSD, onConfirm
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="p-0 m-0 w-full h-full max-w-full max-h-full sm:h-auto sm:max-h-[90vh] sm:max-w-lg sm:rounded-xl bg-background text-foreground overflow-hidden flex flex-col">
-        <DialogHeader className="p-4 sm:p-6 pb-2 text-left flex-shrink-0">
+      <DialogContent className="sm:max-w-md bg-background text-foreground">
+        <DialogHeader>
           <DialogTitle className="text-xl font-headline text-primary">{translations.title}</DialogTitle>
           <DialogDescription>
             {translations.description.replace('{amount}', amountUSD.toFixed(2))}
           </DialogDescription>
         </DialogHeader>
         
-        <Button 
-            variant="ghost" 
-            size="icon" 
-            className="absolute top-3 right-3 h-7 w-7 text-muted-foreground hover:text-foreground"
-            onClick={() => onOpenChange(false)}
-        >
-            <X className="h-4 w-4" />
-            <span className="sr-only">Close</span>
-        </Button>
-        
-        <div className="flex-1 min-h-0">
-            <ScrollArea className="h-full">
-              <div className="space-y-3 p-4 sm:p-6 pt-2">
+        <ScrollArea className="h-[400px] w-full rounded-md border p-4">
+              <div className="space-y-3">
                 {paymentOptions.map((option) => (
                   <button
                     key={option.name}
@@ -118,10 +107,9 @@ export function PaymentMethodDialog({ isOpen, onOpenChange, amountUSD, onConfirm
                   </button>
                 ))}
               </div>
-            </ScrollArea>
-        </div>
+        </ScrollArea>
         
-        <DialogFooter className="p-4 sm:p-6 border-t bg-background/80 backdrop-blur-sm flex-shrink-0">
+        <DialogFooter>
           <Button variant="outline" className="w-full" onClick={() => onOpenChange(false)}>
             Cancel
           </Button>
