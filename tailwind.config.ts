@@ -88,10 +88,62 @@ export default {
             height: '0',
           },
         },
+        'gift-card-in-out': {
+            '0%': {
+              opacity: '0',
+              transform: 'translateX(-100%)',
+            },
+            '15%': {
+              opacity: '1',
+              transform: 'translateX(0)',
+            },
+            '85%': {
+              opacity: '1',
+              transform: 'translateX(0)',
+            },
+            '100%': {
+              opacity: '0',
+              transform: 'translateX(-100%)',
+            },
+          },
+          'premium-gift-reveal': {
+            '0%': {
+              opacity: '0',
+              transform: 'translateY(100%) scale(0.8)',
+            },
+            '20%': {
+              opacity: '1',
+              transform: 'translateY(0) scale(1.05)',
+            },
+            '25%': {
+              transform: 'translateY(0) scale(1)',
+            },
+            '80%': {
+              opacity: '1',
+              transform: 'translateY(0) scale(1)',
+            },
+            '100%': {
+              opacity: '0',
+              transform: 'translateY(100%) scale(0.8)',
+            },
+          },
+          'float-up': {
+            '0%': {
+              opacity: '1',
+              transform: 'translateY(0) translateX(0)',
+            },
+            '100%': {
+              opacity: '0',
+              transform: 'translateY(-150px) translateX(15px)',
+            },
+          },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'gift-card-in-out': 'gift-card-in-out 4s ease-in-out forwards',
+        'premium-gift-reveal': 'premium-gift-reveal 5s ease-out forwards',
+        'float-up': 'float-up ease-out forwards',
       },
     },
   },
