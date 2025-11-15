@@ -1,11 +1,24 @@
-import type { Metadata } from 'next';
+
+import type {Metadata} from 'next';
+import { Toaster } from "@/components/ui/toaster"
 import './globals.css';
-import { Toaster } from '@/components/ui/toaster';
+import { UserActionsProvider } from '@/context/UserActionsContext';
+import { Poppins } from 'next/font/google';
+import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'TikTok Assembler',
-  description: 'Assembled by an AI expert',
+  title: 'Shortstack',
+  description: 'Creative Short Videos',
+  themeColor: '#A020F0',
 };
+
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-poppins',
+  display: 'swap',
+});
+
 
 export default function RootLayout({
   children,
@@ -13,18 +26,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="font-body antialiased">
-        {children}
-        <Toaster />
+    <html lang="en" className={cn("dark", poppins.variable)}>
+      <body>
+        <UserActionsProvider>
+          {children}
+          <Toaster />
+        </UserActionsProvider>
       </body>
     </html>
   );
