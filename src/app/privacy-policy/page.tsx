@@ -12,7 +12,7 @@ const PrivacyPolicyPage = () => {
       <header className="sticky top-0 z-40 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-16 max-w-screen-2xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2">
-            <Link href="/profile" className="text-primary hover:text-primary/80" aria-label="Back to Profile">
+            <Link href="/profile/me" className="text-primary hover:text-primary/80" aria-label="Back to Profile">
               <ArrowLeft className="h-6 w-6" />
             </Link>
             <h1 className="text-xl font-headline text-primary flex items-center gap-2">
@@ -118,3 +118,5 @@ const PrivacyPolicyPage = () => {
 };
 
 export default PrivacyPolicyPage;
+
+    

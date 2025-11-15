@@ -45,6 +45,7 @@ export function UserProfileDialog({ isOpen, onOpenChange, user, currentLanguage 
   const { isFollowing, toggleFollow } = useUserActions();
   const isFollowingUser = isFollowing(user.id);
   const loggedInUserId = 'user1';
+  const isCurrentUser = user.id === loggedInUserId;
 
   const handleFollowToggle = useCallback(() => {
     toggleFollow(user.id);
@@ -56,6 +57,9 @@ export function UserProfileDialog({ isOpen, onOpenChange, user, currentLanguage 
   }, [toast, user, isFollowingUser, toggleFollow, currentLanguage]);
 
   if (!user) return null;
+  
+  const profileLink = isCurrentUser ? '/profile/me' : `/profile/${user.username}`;
+
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
@@ -94,7 +98,7 @@ export function UserProfileDialog({ isOpen, onOpenChange, user, currentLanguage 
         )}
         
         <DialogFooter className="grid grid-cols-2 gap-2 pt-2">
-            {user.id !== loggedInUserId && (
+            {!isCurrentUser && (
                 <Button
                     onClick={handleFollowToggle}
                     className={cn(isFollowingUser ? "bg-muted text-muted-foreground hover:bg-muted/80" : "bg-primary text-primary-foreground hover:bg-primary/90")}
@@ -103,11 +107,13 @@ export function UserProfileDialog({ isOpen, onOpenChange, user, currentLanguage 
                     {isFollowingUser ? dialogTranslations.unfollow[currentLanguage] : dialogTranslations.follow[currentLanguage]}
                 </Button>
             )}
-            <Button variant="outline" asChild className={cn(user.id === loggedInUserId && "col-span-2")}>
-                <Link href={`/profile`}>{dialogTranslations.viewFullProfile[currentLanguage]}</Link>
+            <Button variant="outline" asChild className={cn(isCurrentUser && "col-span-2")}>
+                <Link href={profileLink}>{dialogTranslations.viewFullProfile[currentLanguage]}</Link>
             </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
   );
 }
+
+    
