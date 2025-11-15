@@ -1,9 +1,11 @@
 'use client';
 
+import { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { VideoActions } from '@/components/video-actions';
-import { Music } from 'lucide-react';
+import { Music, Play, Pause } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 type Video = {
   id: string;
@@ -24,17 +26,68 @@ interface VideoCardProps {
 }
 
 export function VideoCard({ video }: VideoCardProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const togglePlay = () => {
+    if (videoRef.current) {
+      if (videoRef.current.paused) {
+        videoRef.current.play();
+        setIsPlaying(true);
+      } else {
+        videoRef.current.pause();
+        setIsPlaying(false);
+      }
+    }
+  };
+
+  useEffect(() => {
+    const videoElement = videoRef.current;
+    if (videoElement) {
+        const handlePlay = () => setIsPlaying(true);
+        const handlePause = () => setIsPlaying(false);
+        videoElement.addEventListener('play', handlePlay);
+        videoElement.addEventListener('pause', handlePause);
+
+        // Autoplay when video is in view
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    videoElement.play().catch(() => setIsPlaying(false));
+                } else {
+                    videoElement.pause();
+                }
+            },
+            { threshold: 0.5 }
+        );
+        observer.observe(videoElement);
+
+        return () => {
+            videoElement.removeEventListener('play', handlePlay);
+            videoElement.removeEventListener('pause', handlePause);
+            observer.unobserve(videoElement);
+        };
+    }
+  }, []);
+
+
   return (
-    <section className="relative h-full w-full snap-start flex justify-center items-center">
-      <Image
+    <section onClick={togglePlay} className="relative h-full w-full snap-start flex justify-center items-center cursor-pointer">
+       <video
+        ref={videoRef}
         src={video.videoUrl}
-        alt="Video background"
-        fill
-        className="object-cover"
-        data-ai-hint="dance video"
-        priority
+        loop
+        muted
+        playsInline
+        className="w-full h-full object-cover"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+
+      {!isPlaying && (
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <Play className="w-16 h-16 text-white/50" />
+          </div>
+      )}
 
       <div className="absolute bottom-20 left-4 right-16 text-white z-10">
         <div className="flex items-center gap-3">
