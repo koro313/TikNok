@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useMemo, useRef, ChangeEvent, useEffect, useCallback } from 'react';
@@ -28,6 +27,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { VerifiedBadgeIcon } from '@/components/ui/VerifiedBadgeIcon';
 import { QrCodeDialog } from '@/components/profile/QrCodeDialog';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 const currentLanguage: 'ar' | 'en' = 'ar';
 
@@ -217,139 +217,143 @@ export default function ProfilePage() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-64">
-                <DropdownMenuItem data-feature-key="appSettings" data-description-key="appSettingsPlaceholder" onClick={handleSettingsItemClick}>
-                  {profileTranslations.appSettings[currentLanguage]}
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuLabel>{profileTranslations.toolsAndSettingsSectionTitle[currentLanguage]}</DropdownMenuLabel>
-                
-                <DropdownMenuSub>
-                  <DropdownMenuSubTrigger>
-                    <Settings className="mr-2 h-4 w-4" />
-                    <span>{profileTranslations.profileSettings[currentLanguage]}</span>
-                  </DropdownMenuSubTrigger>
-                  <DropdownMenuPortal>
-                    <DropdownMenuSubContent className="w-60">
-                      <DropdownMenuItem data-feature-key="accountSettings" onClick={handleSettingsItemClick}>
-                        <UserCog className="mr-2 h-4 w-4" /> {profileTranslations.accountSettings[currentLanguage]}
-                      </DropdownMenuItem>
-                      {/* Linked Accounts Sub-Menu */}
-                      <DropdownMenuSub>
-                          <DropdownMenuSubTrigger>
-                              <LinkIcon className="mr-2 h-4 w-4" /> {profileTranslations.linkedAccounts[currentLanguage]}
-                          </DropdownMenuSubTrigger>
-                          <DropdownMenuPortal>
-                              <DropdownMenuSubContent>
-                                  <DropdownMenuItem data-feature-key="linkWithGoogle" data-description-key="accountLinkingPlaceholder" onClick={handleSettingsItemClick}>
-                                      <ExternalLink className="mr-2 h-4 w-4 text-blue-500" /> {profileTranslations.linkWithGoogle[currentLanguage]}
-                                  </DropdownMenuItem>
-                                  <DropdownMenuItem data-feature-key="linkWithFacebook" data-description-key="accountLinkingPlaceholder" onClick={handleSettingsItemClick}>
-                                      <ExternalLink className="mr-2 h-4 w-4 text-blue-700" /> {profileTranslations.linkWithFacebook[currentLanguage]}
-                                  </DropdownMenuItem>
-                                   <DropdownMenuItem data-feature-key="linkWithYouTube" data-description-key="accountLinkingPlaceholder" onClick={handleSettingsItemClick}>
-                                      <ExternalLink className="mr-2 h-4 w-4 text-red-600" /> {profileTranslations.linkWithYouTube[currentLanguage]}
-                                  </DropdownMenuItem>
-                                  <DropdownMenuItem data-feature-key="linkWithInstagram" data-description-key="accountLinkingPlaceholder" onClick={handleSettingsItemClick}>
-                                      <ExternalLink className="mr-2 h-4 w-4 text-pink-500" /> {profileTranslations.linkWithInstagram[currentLanguage]}
-                                  </DropdownMenuItem>
-                              </DropdownMenuSubContent>
-                          </DropdownMenuPortal>
-                      </DropdownMenuSub>
+                <ScrollArea className="h-[70vh] w-full">
+                  <div className="p-1">
+                    <DropdownMenuItem data-feature-key="appSettings" data-description-key="appSettingsPlaceholder" onClick={handleSettingsItemClick}>
+                      {profileTranslations.appSettings[currentLanguage]}
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuLabel>{profileTranslations.toolsAndSettingsSectionTitle[currentLanguage]}</DropdownMenuLabel>
+                    
+                    <DropdownMenuSub>
+                      <DropdownMenuSubTrigger>
+                        <Settings className="mr-2 h-4 w-4" />
+                        <span>{profileTranslations.profileSettings[currentLanguage]}</span>
+                      </DropdownMenuSubTrigger>
+                      <DropdownMenuPortal>
+                        <DropdownMenuSubContent className="w-60">
+                          <DropdownMenuItem data-feature-key="accountSettings" onClick={handleSettingsItemClick}>
+                            <UserCog className="mr-2 h-4 w-4" /> {profileTranslations.accountSettings[currentLanguage]}
+                          </DropdownMenuItem>
+                          {/* Linked Accounts Sub-Menu */}
+                          <DropdownMenuSub>
+                              <DropdownMenuSubTrigger>
+                                  <LinkIcon className="mr-2 h-4 w-4" /> {profileTranslations.linkedAccounts[currentLanguage]}
+                              </DropdownMenuSubTrigger>
+                              <DropdownMenuPortal>
+                                  <DropdownMenuSubContent>
+                                      <DropdownMenuItem data-feature-key="linkWithGoogle" data-description-key="accountLinkingPlaceholder" onClick={handleSettingsItemClick}>
+                                          <ExternalLink className="mr-2 h-4 w-4 text-primary" /> {profileTranslations.linkWithGoogle[currentLanguage]}
+                                      </DropdownMenuItem>
+                                      <DropdownMenuItem data-feature-key="linkWithFacebook" data-description-key="accountLinkingPlaceholder" onClick={handleSettingsItemClick}>
+                                          <ExternalLink className="mr-2 h-4 w-4 text-primary" /> {profileTranslations.linkWithFacebook[currentLanguage]}
+                                      </DropdownMenuItem>
+                                       <DropdownMenuItem data-feature-key="linkWithYouTube" data-description-key="accountLinkingPlaceholder" onClick={handleSettingsItemClick}>
+                                          <ExternalLink className="mr-2 h-4 w-4 text-primary" /> {profileTranslations.linkWithYouTube[currentLanguage]}
+                                      </DropdownMenuItem>
+                                      <DropdownMenuItem data-feature-key="linkWithInstagram" data-description-key="accountLinkingPlaceholder" onClick={handleSettingsItemClick}>
+                                          <ExternalLink className="mr-2 h-4 w-4 text-primary" /> {profileTranslations.linkWithInstagram[currentLanguage]}
+                                      </DropdownMenuItem>
+                                  </DropdownMenuSubContent>
+                              </DropdownMenuPortal>
+                          </DropdownMenuSub>
 
-                      <DropdownMenuItem data-feature-key="privacySettings" onClick={handleSettingsItemClick}>
-                        <Shield className="mr-2 h-4 w-4" /> {profileTranslations.privacySettings[currentLanguage]}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-feature-key="securitySettings" onClick={handleSettingsItemClick}>
-                        <Lock className="mr-2 h-4 w-4" /> {profileTranslations.securitySettings[currentLanguage]}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-feature-key="permissionsSettings" onClick={handleSettingsItemClick}>
-                        <SlidersHorizontal className="mr-2 h-4 w-4" /> {profileTranslations.permissionsSettings[currentLanguage]}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-feature-key="shareProfileSettings" onClick={handleSettingsItemClick}>
-                        <Share2 className="mr-2 h-4 w-4" /> {profileTranslations.shareProfileSettings[currentLanguage]}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-feature-key="notificationsSettings" onClick={handleSettingsItemClick}>
-                        <Bell className="mr-2 h-4 w-4" /> {profileTranslations.notificationsSettings[currentLanguage]}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-feature-key="liveSettings" onClick={handleSettingsItemClick}>
-                        <RadioTower className="mr-2 h-4 w-4" /> {profileTranslations.liveSettings[currentLanguage]}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-feature-key="activityCenter" onClick={handleSettingsItemClick}>
-                        <Activity className="mr-2 h-4 w-4" /> {profileTranslations.activityCenter[currentLanguage]}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-feature-key="contentPreferences" onClick={handleSettingsItemClick}>
-                        <ListFilter className="mr-2 h-4 w-4" /> {profileTranslations.contentPreferences[currentLanguage]}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-feature-key="audienceControls" onClick={handleSettingsItemClick}>
-                        <Users className="mr-2 h-4 w-4" /> {profileTranslations.audienceControls[currentLanguage]}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-feature-key="adsSettings" onClick={handleSettingsItemClick}>
-                        <BadgeDollarSign className="mr-2 h-4 w-4" /> {profileTranslations.adsSettings[currentLanguage]}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-feature-key="playbackSettings" onClick={handleSettingsItemClick}>
-                        <PlayCircle className="mr-2 h-4 w-4" /> {profileTranslations.playbackSettings[currentLanguage]}
-                      </DropdownMenuItem>
-                       <DropdownMenuItem data-feature-key="displaySettings" onClick={handleSettingsItemClick}>
-                        <MonitorSmartphone className="mr-2 h-4 w-4" /> {profileTranslations.displaySettings[currentLanguage]}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-feature-key="languageSettings" onClick={handleSettingsItemClick}>
-                        <Languages className="mr-2 h-4 w-4" /> {profileTranslations.languageSettings[currentLanguage]}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-feature-key="screenTimeSettings" onClick={handleSettingsItemClick}>
-                        <Clock className="mr-2 h-4 w-4" /> {profileTranslations.screenTimeSettings[currentLanguage]}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-feature-key="familyPairing" onClick={handleSettingsItemClick}>
-                        <Users2 className="mr-2 h-4 w-4" /> {profileTranslations.familyPairing[currentLanguage]}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-feature-key="accessibilitySettings" onClick={handleSettingsItemClick}>
-                        <AccessibilityIcon className="mr-2 h-4 w-4" /> {profileTranslations.accessibilitySettings[currentLanguage]}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-feature-key="freeUpSpace" onClick={handleSettingsItemClick}>
-                        <Trash2 className="mr-2 h-4 w-4" /> {profileTranslations.freeUpSpace[currentLanguage]}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-feature-key="dataSaver" onClick={handleSettingsItemClick}>
-                        <WifiOff className="mr-2 h-4 w-4" /> {profileTranslations.dataSaver[currentLanguage]}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-feature-key="wallpaperSettings" onClick={handleSettingsItemClick}>
-                        <ImageIcon className="mr-2 h-4 w-4" /> {profileTranslations.wallpaperSettings[currentLanguage]}
-                      </DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem data-feature-key="reportProblem" onClick={handleSettingsItemClick}>
-                        <AlertTriangle className="mr-2 h-4 w-4" /> {profileTranslations.reportProblem[currentLanguage]}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-feature-key="supportHelp" onClick={handleSettingsItemClick}>
-                        <HelpCircle className="mr-2 h-4 w-4" /> {profileTranslations.supportHelp[currentLanguage]}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem asChild data-is-link="true" onClick={handleSettingsItemClick}>
-                        <Link href="/privacy-policy">
-                          <FileText className="mr-2 h-4 w-4" /> {profileTranslations.privacyPolicy[currentLanguage]}
-                        </Link>
-                      </DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                       <DropdownMenuItem data-feature-key="switchAccount" onClick={handleSettingsItemClick}>
-                        <UsersRound className="mr-2 h-4 w-4" /> {profileTranslations.switchAccount[currentLanguage]}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-feature-key="logoutAccount" onClick={handleSettingsItemClick} className="text-destructive focus:text-destructive-foreground focus:bg-destructive">
-                        <LogOut className="mr-2 h-4 w-4" /> {profileTranslations.logoutAccount[currentLanguage]}
-                      </DropdownMenuItem>
-                    </DropdownMenuSubContent>
-                  </DropdownMenuPortal>
-                </DropdownMenuSub>
+                          <DropdownMenuItem data-feature-key="privacySettings" onClick={handleSettingsItemClick}>
+                            <Shield className="mr-2 h-4 w-4" /> {profileTranslations.privacySettings[currentLanguage]}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-feature-key="securitySettings" onClick={handleSettingsItemClick}>
+                            <Lock className="mr-2 h-4 w-4" /> {profileTranslations.securitySettings[currentLanguage]}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-feature-key="permissionsSettings" onClick={handleSettingsItemClick}>
+                            <SlidersHorizontal className="mr-2 h-4 w-4" /> {profileTranslations.permissionsSettings[currentLanguage]}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-feature-key="shareProfileSettings" onClick={handleSettingsItemClick}>
+                            <Share2 className="mr-2 h-4 w-4" /> {profileTranslations.shareProfileSettings[currentLanguage]}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-feature-key="notificationsSettings" onClick={handleSettingsItemClick}>
+                            <Bell className="mr-2 h-4 w-4" /> {profileTranslations.notificationsSettings[currentLanguage]}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-feature-key="liveSettings" onClick={handleSettingsItemClick}>
+                            <RadioTower className="mr-2 h-4 w-4" /> {profileTranslations.liveSettings[currentLanguage]}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-feature-key="activityCenter" onClick={handleSettingsItemClick}>
+                            <Activity className="mr-2 h-4 w-4" /> {profileTranslations.activityCenter[currentLanguage]}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-feature-key="contentPreferences" onClick={handleSettingsItemClick}>
+                            <ListFilter className="mr-2 h-4 w-4" /> {profileTranslations.contentPreferences[currentLanguage]}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-feature-key="audienceControls" onClick={handleSettingsItemClick}>
+                            <Users className="mr-2 h-4 w-4" /> {profileTranslations.audienceControls[currentLanguage]}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-feature-key="adsSettings" onClick={handleSettingsItemClick}>
+                            <BadgeDollarSign className="mr-2 h-4 w-4" /> {profileTranslations.adsSettings[currentLanguage]}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-feature-key="playbackSettings" onClick={handleSettingsItemClick}>
+                            <PlayCircle className="mr-2 h-4 w-4" /> {profileTranslations.playbackSettings[currentLanguage]}
+                          </DropdownMenuItem>
+                           <DropdownMenuItem data-feature-key="displaySettings" onClick={handleSettingsItemClick}>
+                            <MonitorSmartphone className="mr-2 h-4 w-4" /> {profileTranslations.displaySettings[currentLanguage]}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-feature-key="languageSettings" onClick={handleSettingsItemClick}>
+                            <Languages className="mr-2 h-4 w-4" /> {profileTranslations.languageSettings[currentLanguage]}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-feature-key="screenTimeSettings" onClick={handleSettingsItemClick}>
+                            <Clock className="mr-2 h-4 w-4" /> {profileTranslations.screenTimeSettings[currentLanguage]}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-feature-key="familyPairing" onClick={handleSettingsItemClick}>
+                            <Users2 className="mr-2 h-4 w-4" /> {profileTranslations.familyPairing[currentLanguage]}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-feature-key="accessibilitySettings" onClick={handleSettingsItemClick}>
+                            <AccessibilityIcon className="mr-2 h-4 w-4" /> {profileTranslations.accessibilitySettings[currentLanguage]}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-feature-key="freeUpSpace" onClick={handleSettingsItemClick}>
+                            <Trash2 className="mr-2 h-4 w-4" /> {profileTranslations.freeUpSpace[currentLanguage]}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-feature-key="dataSaver" onClick={handleSettingsItemClick}>
+                            <WifiOff className="mr-2 h-4 w-4" /> {profileTranslations.dataSaver[currentLanguage]}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-feature-key="wallpaperSettings" onClick={handleSettingsItemClick}>
+                            <ImageIcon className="mr-2 h-4 w-4" /> {profileTranslations.wallpaperSettings[currentLanguage]}
+                          </DropdownMenuItem>
+                          <DropdownMenuSeparator />
+                          <DropdownMenuItem data-feature-key="reportProblem" onClick={handleSettingsItemClick}>
+                            <AlertTriangle className="mr-2 h-4 w-4" /> {profileTranslations.reportProblem[currentLanguage]}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-feature-key="supportHelp" onClick={handleSettingsItemClick}>
+                            <HelpCircle className="mr-2 h-4 w-4" /> {profileTranslations.supportHelp[currentLanguage]}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem asChild data-is-link="true" onClick={handleSettingsItemClick}>
+                            <Link href="/privacy-policy">
+                              <FileText className="mr-2 h-4 w-4" /> {profileTranslations.privacyPolicy[currentLanguage]}
+                            </Link>
+                          </DropdownMenuItem>
+                          <DropdownMenuSeparator />
+                           <DropdownMenuItem data-feature-key="switchAccount" onClick={handleSettingsItemClick}>
+                            <UsersRound className="mr-2 h-4 w-4" /> {profileTranslations.switchAccount[currentLanguage]}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-feature-key="logoutAccount" onClick={handleSettingsItemClick} className="text-destructive focus:text-destructive-foreground focus:bg-destructive">
+                            <LogOut className="mr-2 h-4 w-4" /> {profileTranslations.logoutAccount[currentLanguage]}
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuPortal>
+                    </DropdownMenuSub>
 
-                <DropdownMenuItem asChild data-is-link="true">
-                  <Link href="/balance">
-                    <Wallet className="mr-2 h-4 w-4" />
-                    <span>{profileTranslations.balance[currentLanguage]}</span>
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem data-feature-key="creatorTools" onClick={handleSettingsItemClick}>
-                  <LayoutDashboard className="mr-2 h-4 w-4" />
-                  <span>{profileTranslations.creatorTools[currentLanguage]}</span>
-                </DropdownMenuItem>
-                <DropdownMenuItem data-feature-key="myMusic" onClick={handleSettingsItemClick}>
-                  <Music2 className="mr-2 h-4 w-4" />
-                  <span>{profileTranslations.myMusic[currentLanguage]}</span>
-                </DropdownMenuItem>
+                    <DropdownMenuItem asChild data-is-link="true">
+                      <Link href="/balance">
+                        <Wallet className="mr-2 h-4 w-4" />
+                        <span>{profileTranslations.balance[currentLanguage]}</span>
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem data-feature-key="creatorTools" onClick={handleSettingsItemClick}>
+                      <LayoutDashboard className="mr-2 h-4 w-4" />
+                      <span>{profileTranslations.creatorTools[currentLanguage]}</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem data-feature-key="myMusic" onClick={handleSettingsItemClick}>
+                      <Music2 className="mr-2 h-4 w-4" />
+                      <span>{profileTranslations.myMusic[currentLanguage]}</span>
+                    </DropdownMenuItem>
+                  </div>
+                </ScrollArea>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
