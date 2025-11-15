@@ -44,7 +44,7 @@ const AnimationCard = ({ animation, onComplete }: { animation: GiftAnimation; on
         </div>
         <div className="flex flex-col items-center">
           {gift.icon ? (
-            <gift.icon className="h-10 w-10 text-accent" />
+            <gift.icon className="h-10 w-10 text-primary" />
           ) : gift.emoji ? (
             <span className="text-4xl" style={{ textShadow: 'none' }}>{gift.emoji}</span>
           ) : gift.imagePlaceholder ? (
@@ -141,9 +141,9 @@ export function GiftAnimationOverlay({ animations, onAnimationComplete }: GiftAn
 
   // If the gift has a specific video URL, play the premium animation.
   if (currentAnimation.gift.animationType === 'premium' && currentAnimation.gift.premiumAnimationUrl) {
-      return <PremiumGiftAnimation animation={currentAnimation} onComplete={onComplete} />;
+      return <PremiumGiftAnimation key={currentAnimation.id} animation={currentAnimation} onComplete={onComplete} />;
   }
 
   // Fallback to the default animation card for all other gifts.
-  return <AnimationCard animation={currentAnimation} onComplete={onComplete} />;
+  return <AnimationCard key={currentAnimation.id} animation={currentAnimation} onComplete={onComplete} />;
 }
