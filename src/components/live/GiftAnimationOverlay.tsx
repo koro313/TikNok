@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useCallback } from 'react';
+import React, { useEffect, useRef, useCallback, useState } from 'react';
 import type { GiftAnimation } from '@/lib/types';
 import { HCoinIcon } from '@/components/ui/h-coin-icon';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
@@ -17,19 +17,15 @@ const AnimationCard = ({ animation, onComplete }: { animation: GiftAnimation; on
   const { gift, quantity } = animation;
   const duration = getAnimationDuration(gift.priceHCoins * quantity);
 
-  const onCompleteCallback = useCallback(() => {
-    onComplete();
-  }, [onComplete]);
-
   useEffect(() => {
-    const timer = setTimeout(onCompleteCallback, duration);
+    const timer = setTimeout(onComplete, duration);
     return () => clearTimeout(timer);
-  }, [onCompleteCallback, duration]);
+  }, [onComplete, duration]);
 
   const sender = mockUsers.user1; // Simulate the current user sending the gift
 
   return (
-    <div className="animate-gift-card-in-out absolute top-20 left-4 z-[100] w-full max-w-xs pointer-events-none">
+    <div className="animate-gift-card-in-out w-full max-w-xs pointer-events-none">
       <div className="flex items-center gap-3 bg-black/40 backdrop-blur-md p-2 rounded-lg shadow-lg border border-accent/30">
         <Avatar className="h-10 w-10 border-2 border-primary">
           <AvatarImage src={sender.avatarUrl} alt={sender.name} />
@@ -64,13 +60,9 @@ const PremiumGiftAnimation = ({ animation, onComplete }: { animation: GiftAnimat
     const videoRef = useRef<HTMLVideoElement>(null);
     const animationDuration = 5000; // The total duration of the effect
 
-    const onCompleteCallback = useCallback(() => {
-        onComplete();
-    }, [onComplete]);
-
     useEffect(() => {
         const videoElement = videoRef.current;
-        const timer = setTimeout(onCompleteCallback, animationDuration); 
+        const timer = setTimeout(onComplete, animationDuration); 
         
         if (videoElement) {
             videoElement.play().catch(e => {
@@ -87,7 +79,7 @@ const PremiumGiftAnimation = ({ animation, onComplete }: { animation: GiftAnimat
                 videoElement.currentTime = 0;
             }
         };
-    }, [onCompleteCallback, animation.gift.premiumAnimationUrl]); // Dependency on URL ensures restart
+    }, [onComplete, animation.gift.premiumAnimationUrl]); // Dependency on URL ensures restart
     
     if (!animation.gift.premiumAnimationUrl) {
         return null;
@@ -98,7 +90,6 @@ const PremiumGiftAnimation = ({ animation, onComplete }: { animation: GiftAnimat
             <div className="fixed inset-0 flex items-center justify-center z-[200] pointer-events-none overflow-hidden p-4">
                 <div className="animate-premium-gift-reveal text-center">
                     <video
-                        key={animation.gift.premiumAnimationUrl} // Key ensures re-mount on URL change
                         ref={videoRef}
                         muted
                         playsInline
@@ -127,23 +118,61 @@ interface GiftAnimationOverlayProps {
 
 
 export function GiftAnimationOverlay({ animations, onAnimationComplete }: GiftAnimationOverlayProps) {
-    const onAnimationCompleteCallback = useCallback((id: string) => {
+    const [slots, setSlots] = useState<(GiftAnimation | null)[]>([null, null, null]);
+
+    useEffect(() => {
+        const activeAnimationIds = new Set(slots.filter(Boolean).map(a => a!.id));
+        const pendingAnimations = animations.filter(a => !activeAnimationIds.has(a.id));
+
+        if (pendingAnimations.length > 0) {
+            const newSlots = [...slots];
+            let changed = false;
+            for (let i = 0; i < newSlots.length; i++) {
+                if (newSlots[i] === null && pendingAnimations.length > 0) {
+                    newSlots[i] = pendingAnimations.shift()!;
+                    changed = true;
+                }
+            }
+            if (changed) {
+                setSlots(newSlots);
+            }
+        }
+    }, [animations, slots]);
+
+    const handleComplete = useCallback((id: string, slotIndex: number) => {
         onAnimationComplete(id);
+        setSlots(prevSlots => {
+            const newSlots = [...prevSlots];
+            if (newSlots[slotIndex]?.id === id) {
+                newSlots[slotIndex] = null;
+            }
+            return newSlots;
+        });
     }, [onAnimationComplete]);
 
-  if (animations.length === 0) {
-    return null;
-  }
+    const premiumAnimation = animations.find(a => a.gift.animationType === 'premium');
 
-  // Display all animations sequentially
-  const currentAnimation = animations[0];
-  const onComplete = () => onAnimationCompleteCallback(currentAnimation.id);
-
-  // If the gift has a specific video URL, play the premium animation.
-  if (currentAnimation.gift.animationType === 'premium' && currentAnimation.gift.premiumAnimationUrl) {
-      return <PremiumGiftAnimation key={currentAnimation.id} animation={currentAnimation} onComplete={onComplete} />;
-  }
-
-  // Fallback to the default animation card for all other gifts.
-  return <AnimationCard key={currentAnimation.id} animation={currentAnimation} onComplete={onComplete} />;
+    if (premiumAnimation) {
+        return (
+            <PremiumGiftAnimation
+                key={premiumAnimation.id}
+                animation={premiumAnimation}
+                onComplete={() => onAnimationComplete(premiumAnimation.id)}
+            />
+        );
+    }
+    
+    return (
+      <div className="absolute top-20 left-4 z-[100] w-full max-w-xs space-y-2">
+        {slots.map((animation, index) =>
+          animation ? (
+            <AnimationCard
+              key={animation.id}
+              animation={animation}
+              onComplete={() => handleComplete(animation.id, index)}
+            />
+          ) : null
+        )}
+      </div>
+    );
 }

@@ -182,7 +182,7 @@ export function LiveStreamPlayer({ stream, currentLanguage, onClose }: LiveStrea
     setUserHCoins(prev => prev - totalCost);
     
     const newAnimation: GiftAnimation = {
-      id: `${gift.id}-${Date.now()}`,
+      id: `${gift.id}-${Date.now()}-${Math.random()}`,
       gift,
       quantity,
     };
@@ -237,7 +237,7 @@ export function LiveStreamPlayer({ stream, currentLanguage, onClose }: LiveStrea
   const handleHeartClick = useCallback(() => {
     setLikeCount(prev => prev + 1);
     const newHeart: FloatingHeart = {
-      id: Date.now(),
+      id: Date.now() + Math.random(),
       style: {
         right: `${Math.random() * 15 + 5}%`, // Position from right
         animationDuration: `${Math.random() * 1 + 2}s`, // Duration 2s to 3s

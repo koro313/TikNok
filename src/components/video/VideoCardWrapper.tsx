@@ -21,7 +21,7 @@ export function VideoCardWrapper() {
     setUserHCoins(prev => prev - totalCost);
 
     const newAnimation: GiftAnimation = {
-      id: `${gift.id}-${Date.now()}`,
+      id: `${gift.id}-${Date.now()}-${Math.random()}`,
       gift,
       quantity,
     };
