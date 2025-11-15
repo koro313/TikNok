@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -37,7 +38,7 @@ export function LiveGiftItem({ gift, currentLanguage, onSend, onSelect, translat
     <Card className="flex flex-col items-center justify-between p-3 shadow-md hover:shadow-lg transition-shadow bg-card/50 border-border">
       <CardHeader className="p-2 text-center min-h-[100px] flex flex-col items-center justify-center">
         {IconComponent ? (
-          <IconComponent className="h-12 w-12 text-accent mb-2" />
+          <IconComponent className="h-12 w-12 text-primary mb-2" />
         ) : gift.emoji ? (
           <span className="text-5xl mb-2" role="img" aria-label={translations.giftName} style={{ textShadow: 'none' }}>{gift.emoji}</span>
         ) : gift.imagePlaceholder ? (

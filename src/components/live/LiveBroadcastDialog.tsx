@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
@@ -220,7 +221,7 @@ export function LiveBroadcastDialog({ isOpen, onOpenChange }: LiveBroadcastDialo
                   <Users size={12} className="text-gray-300" /> <span className="font-medium">{Math.max(0, viewerCount)}</span>
                 </div>
                 <div className="flex items-center space-x-1 bg-black/40 backdrop-blur-sm px-2 py-1 rounded-full text-xs">
-                  <Heart size={12} fill="currentColor" className="text-red-500" /> <span className="font-medium">{Math.max(0, likeCount)}</span>
+                  <Heart size={12} fill="currentColor" className="text-primary" /> <span className="font-medium">{Math.max(0, likeCount)}</span>
                 </div>
               </div>
             )}
@@ -282,7 +283,7 @@ export function LiveBroadcastDialog({ isOpen, onOpenChange }: LiveBroadcastDialo
                           )}
                           title={f.label}
                         >
-                          {f.category === 'Beauty' ? <Sparkles size={16} className="mb-0.5 text-pink-400"/> : f.value === 'none' ? <CircleOff size={16} className="mb-0.5 text-gray-400"/> : <Wand2 size={16} className="mb-0.5 text-primary"/>}
+                          {f.category === 'Beauty' ? <Sparkles size={16} className="mb-0.5 text-primary"/> : f.value === 'none' ? <CircleOff size={16} className="mb-0.5 text-gray-400"/> : <Wand2 size={16} className="mb-0.5 text-primary"/>}
                           <span className="truncate w-full px-0.5">{f.label}</span>
                         </button>
                       ))}

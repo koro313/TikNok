@@ -418,13 +418,13 @@ const BalancePage = () => {
             </CardHeader>
             <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <div className="p-3 border rounded-lg hover:shadow-md transition-shadow">
-                <h4 className="font-semibold text-md mb-2 flex items-center gap-2"><CreditCard className="h-5 w-5 text-blue-500" />{balanceTranslations.bankCards[currentLanguage]}</h4>
+                <h4 className="font-semibold text-md mb-2 flex items-center gap-2"><CreditCard className="h-5 w-5 text-primary" />{balanceTranslations.bankCards[currentLanguage]}</h4>
                 <div className="flex items-center gap-4 pl-7">
                   <span className="text-sm font-medium">Visa, MasterCard</span>
                 </div>
               </div>
               <div className="p-3 border rounded-lg hover:shadow-md transition-shadow">
-                <h4 className="font-semibold text-md mb-2 flex items-center gap-2"><Smartphone className="h-5 w-5 text-green-500" />{balanceTranslations.mobileWallets[currentLanguage]}</h4>
+                <h4 className="font-semibold text-md mb-2 flex items-center gap-2"><Smartphone className="h-5 w-5 text-primary" />{balanceTranslations.mobileWallets[currentLanguage]}</h4>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pl-7">
                   <span className="text-sm font-medium">Zain Cash</span>
                   <span className="text-sm font-medium">Asia Hawala</span>
@@ -432,7 +432,7 @@ const BalancePage = () => {
                 </div>
               </div>
               <div className="p-3 border rounded-lg hover:shadow-md transition-shadow">
-                <h4 className="font-semibold text-md mb-2 flex items-center gap-2"><Bitcoin className="h-5 w-5 text-orange-500" />{balanceTranslations.crypto[currentLanguage]}</h4>
+                <h4 className="font-semibold text-md mb-2 flex items-center gap-2"><Bitcoin className="h-5 w-5 text-primary" />{balanceTranslations.crypto[currentLanguage]}</h4>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pl-7">
                   <span className="text-sm font-medium">Bitcoin</span>
                   <span className="text-sm font-medium">Ethereum</span>
@@ -440,13 +440,13 @@ const BalancePage = () => {
                 </div>
               </div>
               <div className="p-3 border rounded-lg hover:shadow-md transition-shadow">
-                <h4 className="font-semibold text-md mb-2 flex items-center gap-2"><Landmark className="h-5 w-5 text-purple-500" />{balanceTranslations.bankTransfer[currentLanguage]}</h4>
+                <h4 className="font-semibold text-md mb-2 flex items-center gap-2"><Landmark className="h-5 w-5 text-primary" />{balanceTranslations.bankTransfer[currentLanguage]}</h4>
                 <div className="flex items-center gap-4 pl-7">
                   <span className="text-sm font-medium text-muted-foreground">{balanceTranslations.comingSoon[currentLanguage]}</span>
                 </div>
               </div>
               <div className="p-3 border rounded-lg hover:shadow-md transition-shadow">
-                <h4 className="font-semibold text-md mb-2 flex items-center gap-2"><UserSquare className="h-5 w-5 text-cyan-500" />{balanceTranslations.exclusiveAgents[currentLanguage]}</h4>
+                <h4 className="font-semibold text-md mb-2 flex items-center gap-2"><UserSquare className="h-5 w-5 text-primary" />{balanceTranslations.exclusiveAgents[currentLanguage]}</h4>
                  <div className="flex items-center gap-4 pl-7">
                   <span className="text-sm font-medium text-muted-foreground">{balanceTranslations.comingSoon[currentLanguage]}</span>
                 </div>
@@ -510,7 +510,7 @@ const BalancePage = () => {
                         <p className="text-sm text-foreground">{balanceTranslations.sendGifts[currentLanguage]}</p>
                         <div className="mt-3">
                             <h4 className="text-md font-semibold text-primary mb-3 flex items-center gap-2">
-                                <Star className="h-5 w-5 text-yellow-400" />
+                                <Star className="h-5 w-5 text-primary" />
                                 {balanceTranslations.popularGiftsTitle[currentLanguage]}
                             </h4>
                             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
