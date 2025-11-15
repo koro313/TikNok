@@ -97,7 +97,7 @@ export function CommentItem({ comment, currentLanguage }: CommentItemProps) {
             <div className="pl-3 mt-2">
                  <button className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground">
                     <ChevronsDown className="w-3.5 h-3.5"/>
-                    {commentTranslations[currentLanguage].viewReplies.replace('{count}', String(comment.replies.length))}
+                    {commentTranslations[currentLanguage].viewReplies.replace('{count}', String(comment.replies!.length))}
                  </button>
             </div>
         )}

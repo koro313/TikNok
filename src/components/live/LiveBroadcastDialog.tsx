@@ -87,7 +87,7 @@ export function LiveBroadcastDialog({ isOpen, onOpenChange }: LiveBroadcastDialo
 
   useEffect(() => {
     let stream: MediaStream | null = null;
-    let viewerInterval: NodeJS.Timeout;
+    let viewerInterval: NodeJS.Timeout | undefined;
     if (isOpen) {
       const getCameraPermission = async () => {
         try {

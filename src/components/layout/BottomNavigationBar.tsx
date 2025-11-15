@@ -57,7 +57,7 @@ export function BottomNavigationBar({ onUploadClick }: BottomNavigationBarProps)
                 </button>
 
                 {rightNavItems.map(item => {
-                    const isActive = pathname === item.href;
+                    const isActive = pathname === item.href || (item.href === '/profile' && pathname.startsWith('/profile'));
                     const label = navTranslations[item.key as keyof typeof navTranslations][currentLanguage];
                     const hasNotification = item.key === 'inbox'; // Example logic
                     return (

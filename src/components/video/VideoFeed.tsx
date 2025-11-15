@@ -2,7 +2,7 @@
 
 import React from 'react';
 import type { Video, LiveGift } from '@/lib/types';
-import { VideoCard } from '../video-card';
+import { VideoCard } from './VideoCard';
 
 interface VideoFeedProps {
   videos: Video[];
