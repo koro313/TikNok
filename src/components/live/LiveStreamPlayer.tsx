@@ -3,11 +3,11 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useToast } from "@/hooks/use-toast";
-import type { LiveStream, LiveGift, GiftAnimation } from '@/lib/types';
+import type { LiveStream, LiveGift, GiftAnimation, User } from '@/lib/types';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Eye, User as UserIcon, X as XIcon, Heart, Gift, Share2, Hand, Copy, Twitter, Facebook, MessageSquare as WhatsappIcon, Users, Youtube, Send as TelegramIcon } from 'lucide-react';
+import { Eye, User as UserIcon, X as XIcon, Heart, Gift, Share2, Hand, Copy, Twitter, Facebook, MessageSquare as WhatsappIcon, Users, Youtube, Send as TelegramIcon, Check, Plus } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { cn, formatCount } from '@/lib/utils';
@@ -16,6 +16,8 @@ import { GuestRequestPanel } from './GuestRequestPanel';
 import { GiftAnimationOverlay } from './GiftAnimationOverlay';
 import { VideoGiftPopover } from '../video/VideoGiftPopover';
 import { ScrollArea } from '../ui/scroll-area';
+import { useUserActions } from '@/context/UserActionsContext';
+import { UserProfileDialog } from '../profile/UserProfileDialog';
 
 interface LiveStreamPlayerProps {
   stream: LiveStream;
@@ -90,7 +92,7 @@ interface FloatingHeart {
 
 export function LiveStreamPlayer({ stream, currentLanguage, onClose }: LiveStreamPlayerProps) {
   const { toast } = useToast();
-  const [isFollowing, setIsFollowing] = useState(false);
+  const { isFollowing, toggleFollow } = useUserActions();
   const [comment, setComment] = useState('');
   const [liveComments, setLiveComments] = useState<typeof mockComments>([]);
   const [viewers, setViewers] = useState(stream.viewers);
@@ -101,15 +103,24 @@ export function LiveStreamPlayer({ stream, currentLanguage, onClose }: LiveStrea
   const [userHCoins, setUserHCoins] = useState(2500000); // Mock user H Koin balance
   const [giftAnimations, setGiftAnimations] = useState<GiftAnimation[]>([]);
   const [floatingHearts, setFloatingHearts] = useState<FloatingHeart[]>([]);
+  const [isProfileDialogOpen, setProfileDialogOpen] = useState(false);
+  const [selectedUser, setSelectedUser] = useState<User | null>(null);
 
   const primaryHost = stream.hosts[0];
+  const isFollowingPrimaryHost = isFollowing(primaryHost.id);
   const hostCount = stream.hosts.length;
   const stopPropagation = useCallback((e: React.MouseEvent | React.TouchEvent) => e.stopPropagation(), []);
 
   const handleFollow = useCallback((e: React.MouseEvent) => {
     e.stopPropagation();
-    setIsFollowing(f => !f);
-  }, []);
+    toggleFollow(primaryHost.id);
+    const translations = livePlayerTranslations;
+    toast({
+        title: isFollowingPrimaryHost ? translations.following[currentLanguage] : translations.follow[currentLanguage],
+        description: `${isFollowingPrimaryHost ? 'Unfollowed' : 'Now following'} ${primaryHost.name}.`,
+        duration: 2000,
+    });
+  }, [toggleFollow, primaryHost.id, isFollowingPrimaryHost, toast, currentLanguage]);
 
   const handleSendComment = useCallback(() => {
     if (!comment.trim()) return;
@@ -195,6 +206,11 @@ export function LiveStreamPlayer({ stream, currentLanguage, onClose }: LiveStrea
       setGiftAnimations(prev => prev.filter(anim => anim.id !== animationId));
   }, []);
 
+  const handleShowProfile = (user: User) => {
+    setSelectedUser(user);
+    setProfileDialogOpen(true);
+  };
+  
   useEffect(() => {
     // Simulate live comments and viewer changes
     setLikeCount(Math.floor(Math.random() * 500) + 100);
@@ -308,7 +324,10 @@ export function LiveStreamPlayer({ stream, currentLanguage, onClose }: LiveStrea
 
         {/* Header */}
         <div className="absolute top-0 left-0 right-0 p-4 z-20 flex items-center justify-between text-white bg-gradient-to-b from-black/50 to-transparent">
-          <div className="flex items-center gap-3 bg-black/30 backdrop-blur-sm p-2 rounded-full">
+            <button
+              onClick={() => handleShowProfile(primaryHost)}
+              className="flex items-center gap-3 bg-black/30 backdrop-blur-sm p-2 rounded-full cursor-pointer hover:bg-black/50 transition-colors"
+            >
               <Avatar className="h-9 w-9 border-2 border-primary">
                   <AvatarImage src={primaryHost.avatarUrl} alt={primaryHost.name} />
                   <AvatarFallback><UserIcon size={16} /></AvatarFallback>
@@ -321,11 +340,11 @@ export function LiveStreamPlayer({ stream, currentLanguage, onClose }: LiveStrea
                   <p className="text-[11px] text-white/80 truncate">@{primaryHost.username}</p>
               </div>
               {hostCount === 1 && (
-                <Button size="sm" onClick={handleFollow} className={cn("h-7 px-3 text-xs rounded-full", isFollowing ? 'bg-white/20' : 'bg-primary text-primary-foreground')}>
-                    {isFollowing ? livePlayerTranslations.following[currentLanguage] : livePlayerTranslations.follow[currentLanguage]}
+                <Button size="sm" onClick={handleFollow} className={cn("h-7 px-3 text-xs rounded-full ml-2", isFollowingPrimaryHost ? 'bg-white/20' : 'bg-primary text-primary-foreground')}>
+                    {isFollowingPrimaryHost ? <Check className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                 </Button>
               )}
-          </div>
+          </button>
           <div className="flex items-center gap-2">
               <div className="flex items-center gap-1.5 bg-black/30 backdrop-blur-sm px-2.5 py-1 rounded-full text-xs">
                 <Eye size={14} />
@@ -418,7 +437,7 @@ export function LiveStreamPlayer({ stream, currentLanguage, onClose }: LiveStrea
             </PopoverContent>
           </Popover>
           <Button variant="ghost" size="icon" className="bg-black/30 backdrop-blur-sm rounded-full h-10 w-10 text-white" onClick={handleHeartClick}>
-              <Heart size={20}/>
+              <Heart size={20} className="text-red-500"/>
           </Button>
         </div>
           <style jsx>{`
@@ -433,6 +452,16 @@ export function LiveStreamPlayer({ stream, currentLanguage, onClose }: LiveStrea
         onOpenChange={setIsGuestPanelOpen}
         requests={stream.guestRequests || []}
       />
+      {selectedUser && (
+        <UserProfileDialog 
+            isOpen={isProfileDialogOpen}
+            onOpenChange={setProfileDialogOpen}
+            user={selectedUser}
+            currentLanguage={currentLanguage}
+        />
+      )}
     </>
   );
 }
+
+    
