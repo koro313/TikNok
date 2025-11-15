@@ -21,6 +21,15 @@ import { HCoinIcon } from '@/components/ui/h-coin-icon';
 import { ClientFormattedNumber } from '@/components/ui/ClientFormattedNumber';
 import { PaymentMethodDialog } from '@/components/balance/PaymentMethodDialog';
 import { SwigMasterIcon } from '@/components/ui/swig-master-icon';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
 
 
 const currentLanguage: 'ar' | 'en' = 'ar';
@@ -106,6 +115,12 @@ const balanceTranslations = {
   bankTransfer: { en: "Bank Transfer", ar: "تحويل بنكي" },
   exclusiveAgents: { en: "Exclusive Agents", ar: "الوكلاء الحصريون" },
   payNow: { en: "Pay Now", ar: "ادفع الآن" },
+  // New translations for dialogs
+  learnMoreGiftsTitle: { en: "About Gifts", ar: "عن الهدايا" },
+  learnMoreGiftsDesc: { en: "Gifts are virtual items you can send to creators during their LIVE videos to show your appreciation. Gifts are purchased using H Koins.", ar: "الهدايا هي عناصر افتراضية يمكنك إرسالها إلى المبدعين أثناء مقاطع الفيديو المباشرة الخاصة بهم لإظهار تقديرك. يتم شراء الهدايا باستخدام H Koins." },
+  getSupportTitle: { en: "Support Center", ar: "مركز الدعم" },
+  getSupportDesc: { en: "For any issues with your balance, purchases, or transactions, please contact our support team at support@example.com. Our team is available 24/7 to assist you.", ar: "لأية مشاكل تتعلق برصيدك أو مشترياتك أو معاملاتك ، يرجى الاتصال بفريق الدعم لدينا على support@example.com. فريقنا متاح على مدار الساعة طوال أيام الأسبوع لمساعدتك." },
+  ok: { en: "OK", ar: "حسنًا" },
 };
 
 interface AppCurrencyInfo {
@@ -145,6 +160,8 @@ const BalancePage = () => {
   const [userTransactions, setUserTransactions] = React.useState<Transaction[]>(mockTransactions);
   const [isPaymentDialogOpen, setIsPaymentDialogOpen] = useState(false);
   const [purchaseAmount, setPurchaseAmount] = useState(0);
+  const [isInfoDialogOpen, setIsInfoDialogOpen] = useState(false);
+  const [infoDialogContent, setInfoDialogContent] = useState({ title: '', description: '' });
 
 
   const appCurrencyHoldingsValueUSD = appCurrencyInfo.userHoldings * appCurrencyInfo.pricePerUnitUSD;
@@ -227,27 +244,13 @@ const BalancePage = () => {
     });
   }, [toast]);
   
-  const handlePlaceholderAction = useCallback((titleKey: keyof typeof balanceTranslations, descriptionKey: keyof typeof balanceTranslations = 'featurePlaceholder', replaceArgs?: Record<string, string>) => {
-    setTimeout(() => {
-      let title = balanceTranslations[titleKey]?.[currentLanguage] || String(titleKey);
-      let description = balanceTranslations[descriptionKey]?.[currentLanguage] || balanceTranslations.featurePlaceholder[currentLanguage];
-
-      if (titleKey === 'howToUseTNKTitle' || titleKey === 'buyTNKTitle') {
-          title = `${title} ${balanceTranslations.tiknokKoin[currentLanguage]}`;
-      }
-      if (replaceArgs) {
-          Object.keys(replaceArgs).forEach(key => {
-              description = description.replace(`{${key}}`, replaceArgs[key]);
-          });
-      }
-
-      toast({
-        title: title,
-        description: description,
-        duration: 3000,
-      });
-    }, 0);
-  }, [toast]);
+  const handleShowInfoDialog = useCallback((titleKey: keyof typeof balanceTranslations, descriptionKey: keyof typeof balanceTranslations) => {
+    setInfoDialogContent({
+      title: balanceTranslations[titleKey][currentLanguage],
+      description: balanceTranslations[descriptionKey][currentLanguage]
+    });
+    setIsInfoDialogOpen(true);
+  }, []);
 
   const handleCustomAmountBuy = useCallback(() => {
     handleInitiatePurchase();
@@ -261,12 +264,12 @@ const BalancePage = () => {
   }, [handleInitiatePurchase]);
 
   const handleLearnMoreGifts = useCallback(() => {
-    handlePlaceholderAction('learnMoreGifts');
-  }, [handlePlaceholderAction]);
+    handleShowInfoDialog('learnMoreGiftsTitle', 'learnMoreGiftsDesc');
+  }, [handleShowInfoDialog]);
 
   const handleGetSupport = useCallback(() => {
-    handlePlaceholderAction('getSupport');
-  }, [handlePlaceholderAction]);
+    handleShowInfoDialog('getSupportTitle', 'getSupportDesc');
+  }, [handleShowInfoDialog]);
 
   return (
     <>
@@ -580,8 +583,25 @@ const BalancePage = () => {
         comingSoon: balanceTranslations.comingSoon[currentLanguage],
       }}
     />
+     <AlertDialog open={isInfoDialogOpen} onOpenChange={setIsInfoDialogOpen}>
+        <AlertDialogContent>
+            <AlertDialogHeader>
+            <AlertDialogTitle>{infoDialogContent.title}</AlertDialogTitle>
+            <AlertDialogDescription>
+                {infoDialogContent.description}
+            </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+            <AlertDialogAction onClick={() => setIsInfoDialogOpen(false)}>
+                {balanceTranslations.ok[currentLanguage]}
+            </AlertDialogAction>
+            </AlertDialogFooter>
+        </AlertDialogContent>
+    </AlertDialog>
     </>
   );
 }
 
 export default BalancePage;
+
+    
