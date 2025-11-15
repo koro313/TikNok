@@ -224,7 +224,7 @@ export function LiveStreamPlayer({ stream, currentLanguage, onClose }: LiveStrea
     }, 5000);
     
     const likeInterval = setInterval(() => {
-      if (Math.random() > 0.5) { // Simulate likes coming from other viewers
+      if (Math.random() > 0.5) { // Simulate likes from other viewers
           setLikeCount(prev => prev + Math.floor(Math.random() * 5));
       }
     }, 2000);
@@ -324,27 +324,29 @@ export function LiveStreamPlayer({ stream, currentLanguage, onClose }: LiveStrea
 
         {/* Header */}
         <div className="absolute top-0 left-0 right-0 p-4 z-20 flex items-center justify-between text-white bg-gradient-to-b from-black/50 to-transparent">
-            <button
-              onClick={() => handleShowProfile(primaryHost)}
-              className="flex items-center gap-3 bg-black/30 backdrop-blur-sm p-2 rounded-full cursor-pointer hover:bg-black/50 transition-colors"
-            >
-              <Avatar className="h-9 w-9 border-2 border-primary">
-                  <AvatarImage src={primaryHost.avatarUrl} alt={primaryHost.name} />
-                  <AvatarFallback><UserIcon size={16} /></AvatarFallback>
-              </Avatar>
-              <div>
-                  <div className="flex items-center gap-1.5">
-                      <p className="text-sm font-bold truncate">{primaryHost.name}</p>
-                      {primaryHost.isVerified && <VerifiedBadgeIcon className="h-3.5 w-3.5 shrink-0" />}
-                  </div>
-                  <p className="text-[11px] text-white/80 truncate">@{primaryHost.username}</p>
-              </div>
-              {hostCount === 1 && (
-                <Button size="sm" onClick={handleFollow} className={cn("h-7 px-3 text-xs rounded-full ml-2", isFollowingPrimaryHost ? 'bg-white/20' : 'bg-primary text-primary-foreground')}>
-                    {isFollowingPrimaryHost ? <Check className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                </Button>
-              )}
-          </button>
+            <div className="flex items-center gap-2 bg-black/30 backdrop-blur-sm pr-2 rounded-full hover:bg-black/50 transition-colors">
+                <button
+                    onClick={() => handleShowProfile(primaryHost)}
+                    className="flex items-center gap-3 p-2 rounded-full cursor-pointer"
+                >
+                    <Avatar className="h-9 w-9 border-2 border-primary">
+                        <AvatarImage src={primaryHost.avatarUrl} alt={primaryHost.name} />
+                        <AvatarFallback><UserIcon size={16} /></AvatarFallback>
+                    </Avatar>
+                    <div>
+                        <div className="flex items-center gap-1.5">
+                            <p className="text-sm font-bold truncate">{primaryHost.name}</p>
+                            {primaryHost.isVerified && <VerifiedBadgeIcon className="h-3.5 w-3.5 shrink-0" />}
+                        </div>
+                        <p className="text-[11px] text-white/80 truncate">@{primaryHost.username}</p>
+                    </div>
+                </button>
+                {hostCount === 1 && (
+                    <Button size="sm" onClick={handleFollow} className={cn("h-7 px-3 text-xs rounded-full", isFollowingPrimaryHost ? 'bg-white/20' : 'bg-primary text-primary-foreground')}>
+                        {isFollowingPrimaryHost ? <Check className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                    </Button>
+                )}
+            </div>
           <div className="flex items-center gap-2">
               <div className="flex items-center gap-1.5 bg-black/30 backdrop-blur-sm px-2.5 py-1 rounded-full text-xs">
                 <Eye size={14} />
@@ -463,5 +465,3 @@ export function LiveStreamPlayer({ stream, currentLanguage, onClose }: LiveStrea
     </>
   );
 }
-
-    
