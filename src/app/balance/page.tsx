@@ -91,6 +91,7 @@ const balanceTranslations = {
   giftFireDragon: { en: "Fire Dragon", ar: "تنين ناري" },
   giftLegendaryDragon: { en: "Legendary Dragon", ar: "تنين أسطوري" },
   sendGiftButton: { en: "Send", ar: "إرسال" },
+  hKoinCurrencyShort: { en: 'HK', ar: 'هـ.ك' },
   giftSentToastTitle: { en: "Gift Sent (Demo)", ar: "تم إرسال الهدية (تجريبي)" },
   giftSentToastDesc: { en: "You sent a {giftName} for {giftPrice} H Koin!", ar: "لقد أرسلت {giftName} مقابل {giftPrice} هـ.ك!" },
   paymentMethodsTitle: { en: "Accepted Payment Methods", ar: "طرق الدفع المقبولة" },
