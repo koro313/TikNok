@@ -2,20 +2,7 @@
 import type { Video, Comment } from '@/lib/types';
 import { mockUsers } from './mockUsers';
 
-const placeholderVideoUrls = [
-    "https://videos.pexels.com/video-files/853874/853874-hd_1080_1920_25fps.mp4",
-    "https://videos.pexels.com/video-files/4434246/4434246-hd_1080_1920_25fps.mp4",
-    "https://videos.pexels.com/video-files/4690334/4690334-hd_1080_1920_25fps.mp4",
-    "https://videos.pexels.com/video-files/5493212/5493212-hd_1080_1920_25fps.mp4",
-    "https://videos.pexels.com/video-files/857395/857395-hd_1920_1080_25fps.mp4",
-    "https://videos.pexels.com/video-files/3254011/3254011-hd_1080_1920_30fps.mp4",
-    "https://videos.pexels.com/video-files/4489634/4489634-hd_1080_1920_25fps.mp4",
-    "https://videos.pexels.com/video-files/5899268/5899268-hd_1920_1080_25fps.mp4",
-    "https://videos.pexels.com/video-files/4702443/4702443-hd_1080_1920_25fps.mp4",
-    "https://videos.pexels.com/video-files/4784405/4784405-hd_1080_1920_25fps.mp4",
-    "https://videos.pexels.com/video-files/7578543/7578543-hd_1080_1920_25fps.mp4",
-    "https://videos.pexels.com/video-files/8098338/8098338-hd_1080_1920_25fps.mp4"
-];
+const workingVideoUrl = "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4";
 
 const getPastDate = (daysAgo: number, hoursAgo: number = 0, minutesAgo: number = 0): string => {
   const date = new Date('2025-07-15T12:00:00.000Z'); // Use a fixed, static date to prevent hydration errors
@@ -50,7 +37,7 @@ export const mockVideos: Video[] = [
   {
     id: '1',
     user: mockUsers.user1,
-    videoUrl: placeholderVideoUrls[0],
+    videoUrl: workingVideoUrl,
     thumbnailUrl: 'https://picsum.photos/seed/vid1/360/640',
     dataAiHint: 'sunset landscape',
     caption: 'الجزء الثالث والأخير قصه اليهودي حينما اقبل على الامام علي عليه السلام الشفاء ابنته.. قصة جميلة تستحق المشاهدة #kartal #asmrvideo #foryoupage',
@@ -68,7 +55,7 @@ export const mockVideos: Video[] = [
   {
     id: '2',
     user: mockUsers.user2,
-    videoUrl: placeholderVideoUrls[1],
+    videoUrl: workingVideoUrl,
     thumbnailUrl: 'https://picsum.photos/seed/vid2/360/640',
     dataAiHint: 'dance choreography',
     caption: 'New dance challenge! Who can do this? 💃🕺 #dance',
@@ -88,7 +75,7 @@ export const mockVideos: Video[] = [
   {
     id: '3',
     user: mockUsers.user3,
-    videoUrl: placeholderVideoUrls[2],
+    videoUrl: workingVideoUrl,
     thumbnailUrl: 'https://picsum.photos/seed/vid3/360/640',
     dataAiHint: 'cooking food',
     caption: 'Cooking up a storm! 🍳 #food #recipe',
@@ -103,7 +90,7 @@ export const mockVideos: Video[] = [
   {
     id: '4',
     user: mockUsers.user1, 
-    videoUrl: placeholderVideoUrls[3],
+    videoUrl: workingVideoUrl,
     thumbnailUrl: 'https://picsum.photos/seed/vid4/360/640',
     dataAiHint: 'art project',
     caption: 'My latest art project. What do you think? #art #creative',
@@ -118,7 +105,7 @@ export const mockVideos: Video[] = [
    {
     id: '5',
     user: mockUsers.user5,
-    videoUrl: placeholderVideoUrls[4],
+    videoUrl: workingVideoUrl,
     thumbnailUrl: 'https://picsum.photos/seed/vid5/360/640',
     dataAiHint: 'mountain adventure',
     caption: 'Lost in the mountains. Pure bliss! ⛰ #adventure #nature',
@@ -133,7 +120,7 @@ export const mockVideos: Video[] = [
   {
     id: '6',
     user: mockUsers.user1, 
-    videoUrl: placeholderVideoUrls[5],
+    videoUrl: workingVideoUrl,
     thumbnailUrl: 'https://picsum.photos/seed/vid6/360/640',
     dataAiHint: 'tech gadget',
     caption: 'Quick tech tip for everyone! #techtips #gadgets',
@@ -148,7 +135,7 @@ export const mockVideos: Video[] = [
   {
     id: '7',
     user: mockUsers.user1, 
-    videoUrl: placeholderVideoUrls[6],
+    videoUrl: workingVideoUrl,
     thumbnailUrl: 'https://picsum.photos/seed/vid7/360/640',
     dataAiHint: 'friends fun',
     caption: 'Weekend vibes with friends! #weekend #fun',
@@ -163,7 +150,7 @@ export const mockVideos: Video[] = [
   {
     id: '8',
     user: mockUsers.user4,
-    videoUrl: placeholderVideoUrls[7],
+    videoUrl: workingVideoUrl,
     thumbnailUrl: 'https://picsum.photos/seed/vid8/360/640',
     dataAiHint: 'city timelapse',
     caption: 'City lights timelapse. Mesmerizing! #citylife #timelapse',
@@ -178,7 +165,7 @@ export const mockVideos: Video[] = [
   {
     id: '9',
     user: mockUsers.user2,
-    videoUrl: placeholderVideoUrls[8],
+    videoUrl: workingVideoUrl,
     thumbnailUrl: 'https://picsum.photos/seed/vid9/360/640',
     dataAiHint: 'street performance',
     caption: 'Street performer was incredible today! #streetart #performance',
@@ -193,7 +180,7 @@ export const mockVideos: Video[] = [
   {
     id: '10',
     user: mockUsers.user3,
-    videoUrl: placeholderVideoUrls[9],
+    videoUrl: workingVideoUrl,
     thumbnailUrl: 'https://picsum.photos/seed/vid10/360/640',
     dataAiHint: 'market food',
     caption: 'Exploring the local food market. So many amazing smells and tastes! #foodie #localmarket',
@@ -208,7 +195,7 @@ export const mockVideos: Video[] = [
   {
     id: '11',
     user: mockUsers.user5,
-    videoUrl: placeholderVideoUrls[10],
+    videoUrl: workingVideoUrl,
     thumbnailUrl: 'https://picsum.photos/seed/vid11/360/640',
     dataAiHint: 'beach waves',
     caption: 'Nothing beats the sound of the ocean. #beach #ocean #relax',
@@ -223,7 +210,7 @@ export const mockVideos: Video[] = [
   {
     id: '12',
     user: mockUsers.user1,
-    videoUrl: placeholderVideoUrls[11],
+    videoUrl: workingVideoUrl,
     thumbnailUrl: 'https://picsum.photos/seed/vid12/360/640',
     dataAiHint: 'abstract animation',
     caption: 'A little animation I have been working on. #animation #motiongraphics #creative',

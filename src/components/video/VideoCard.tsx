@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useRef, useState, useEffect, useCallback } from 'react';
@@ -434,11 +435,12 @@ export function VideoCard({ video, onSendGift, userHCoins }: VideoCardProps) {
             ref={videoRef}
             loop
             playsInline
+            preload="metadata"
             className="absolute inset-0 w-full h-full object-cover cursor-pointer"
             poster={video.thumbnailUrl}
             data-ai-hint="short video social"
+            src={video.videoUrl}
           >
-              <source src={video.videoUrl} type="video/mp4" />
               Your browser does not support the video tag.
           </video>
 
