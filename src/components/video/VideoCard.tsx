@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useRef, useState, useEffect, useCallback } from 'react';
@@ -144,7 +143,6 @@ export function VideoCard({ video, onSendGift, userHCoins }: VideoCardProps) {
   const [isUserProfileOpen, setIsUserProfileOpen] = useState(false);
   const [isSharePopoverOpen, setIsSharePopoverOpen] = useState(false);
   const [isCommentSheetOpen, setIsCommentSheetOpen] = useState(false);
-  const [isGiftSheetOpen, setIsGiftSheetOpen] = useState(false);
   const [commentText, setCommentText] = useState('');
   const [formattedDate, setFormattedDate] = useState('');
   const [visibleComments, setVisibleComments] = useState(COMMENTS_PER_PAGE);
@@ -353,7 +351,7 @@ export function VideoCard({ video, onSendGift, userHCoins }: VideoCardProps) {
             .replace('{giftName}', `${giftName} (x${quantity})`)
             .replace('{creatorName}', video.user.name),
     });
-    setIsGiftSheetOpen(false);
+    // setIsGiftSheetOpen(false); // This is handled in the VideoGiftPopover now
     setClientGiftsCount(prev => prev + quantity);
   }, [onSendGift, toast, video.user.name, translationsForPopover]);
 
@@ -519,7 +517,7 @@ export function VideoCard({ video, onSendGift, userHCoins }: VideoCardProps) {
                       size="icon"
                       className={cn(
                           "absolute -bottom-2 left-1/2 -translate-x-1/2 h-6 w-6 p-0 rounded-full shadow-md flex items-center justify-center",
-                          "bg-red-500 text-white"
+                          "bg-primary text-primary-foreground"
                       )}
                       onClick={(e) => { e.stopPropagation(); handleFollowToggle(); }}
                       aria-label={isFollowingCreator ? translationsForPopover.unfollowUser : translationsForPopover.followUser}

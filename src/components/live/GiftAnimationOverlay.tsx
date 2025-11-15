@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useCallback, useState } from 'react';
+import React, { useEffect, useCallback, useState } from 'react';
 import type { GiftAnimation } from '@/lib/types';
 import { HCoinIcon } from '@/components/ui/h-coin-icon';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
@@ -150,7 +150,7 @@ export function GiftAnimationOverlay({ animations, onAnimationComplete }: GiftAn
         });
     }, [onAnimationComplete]);
 
-    const premiumAnimation = animations.find(a => a.gift.animationType === 'premium');
+    const premiumAnimation = animations.find(a => a.gift.animationType === 'premium' && !slots.some(s => s?.id === a.id));
 
     if (premiumAnimation) {
         return (
