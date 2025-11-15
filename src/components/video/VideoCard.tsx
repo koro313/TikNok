@@ -528,7 +528,7 @@ export function VideoCard({ video, onSendGift, userHCoins }: VideoCardProps) {
               </div>
 
               <ActionButton
-                icon={<HeartIcon className={cn("w-7 h-7", currentlyLiked && "text-primary fill-current")} />}
+                icon={<HeartIcon className={cn("w-7 h-7", currentlyLiked && "text-red-500 fill-current")} />}
                 label={currentlyLiked ? translationsForPopover.liked : translationsForPopover.like}
                 onClick={handleToggleLike}
                 count={displayLikes}

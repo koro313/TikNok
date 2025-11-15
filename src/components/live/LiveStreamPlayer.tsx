@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
@@ -297,7 +298,7 @@ export function LiveStreamPlayer({ stream, currentLanguage, onClose }: LiveStrea
           {floatingHearts.map(heart => (
             <Heart
               key={heart.id}
-              className="absolute bottom-0 text-primary animate-float-up"
+              className="absolute bottom-0 text-red-500 animate-float-up"
               style={heart.style}
               fill="currentColor"
               size={Math.random() * 16 + 16} // Size 16px to 32px
@@ -331,7 +332,7 @@ export function LiveStreamPlayer({ stream, currentLanguage, onClose }: LiveStrea
                 <span>{formatCount(viewers)}</span>
               </div>
               <div className="flex items-center gap-1.5 bg-black/30 backdrop-blur-sm px-2.5 py-1 rounded-full text-xs">
-                <Heart size={13} fill="currentColor" className="text-primary"/>
+                <Heart size={13} fill="currentColor" className="text-red-500"/>
                 <span>{formatCount(likeCount)}</span>
               </div>
               <Button variant="ghost" size="icon" className="bg-black/30 backdrop-blur-sm rounded-full text-white h-9 w-9" onClick={handleClose}>
