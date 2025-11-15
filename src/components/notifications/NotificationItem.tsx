@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from 'react';
@@ -72,11 +73,15 @@ export function NotificationItem({ notification: initialNotification, currentLan
     locale: currentLanguage === 'ar' ? arSA : undefined,
   });
 
-  const handleInteraction = () => {
+  const handleInteraction = (e: React.MouseEvent | React.KeyboardEvent) => {
     if (!notification.isRead) {
       setNotification(prev => ({ ...prev, isRead: true }));
     }
     if (!notification.link) {
+      // Prevent link navigation if it's just a div
+      if (e.currentTarget.tagName !== 'A') {
+          e.preventDefault();
+      }
       toast({
         title: currentLanguage === 'ar' ? 'تم تحديد الإشعار' : 'Notification Selected',
         description: currentLanguage === 'ar' ? 'لا يوجد إجراء مرتبط بهذا الإشعار.' : 'No specific action for this notification.',
@@ -84,7 +89,7 @@ export function NotificationItem({ notification: initialNotification, currentLan
     }
   };
   
-  const renderInnerContent = (isWrapperLink: boolean = false) => (
+  const renderInnerContent = () => (
     <>
       <div className="flex-shrink-0 mt-1 relative">
         {getIconForType(notification.type)}
@@ -94,38 +99,27 @@ export function NotificationItem({ notification: initialNotification, currentLan
       </div>
 
       <div className="flex-1 min-w-0">
-        <div className="flex items-center space-x-2 rtl:space-x-reverse mb-1">
-          {notification.user && (
-            <Avatar className="h-8 w-8 border border-border">
-              <AvatarImage src={notification.user.avatarUrl} alt={notification.user.name} data-ai-hint="profile avatar small" />
-              <AvatarFallback>{notification.user.name.substring(0, 1)}</AvatarFallback>
-            </Avatar>
-          )}
-          <div className="text-sm text-foreground font-medium leading-tight break-words" dir={currentLanguage === 'ar' ? 'rtl' : 'ltr'}>
-            {notification.user ? (
-              <>
-                {isWrapperLink ? (
-                  <span className="font-semibold text-primary">
-                    {notification.user.name}
-                  </span>
-                ) : (
-                  <Link href={`/profile?userId=${notification.user.id}`} className="font-semibold text-primary hover:underline" onClick={(e) => e.stopPropagation()}>
-                    {notification.user.name}
-                  </Link>
+        <div className="text-sm text-foreground font-medium leading-tight break-words" dir={currentLanguage === 'ar' ? 'rtl' : 'ltr'}>
+            <div className="flex items-start flex-wrap gap-x-1.5">
+                {notification.user && (
+                    <div className="flex items-center gap-1.5 flex-shrink-0">
+                        <Avatar className="h-5 w-5 border border-border">
+                            <AvatarImage src={notification.user.avatarUrl} alt={notification.user.name} data-ai-hint="profile avatar small" />
+                            <AvatarFallback>{notification.user.name.substring(0, 1)}</AvatarFallback>
+                        </Avatar>
+                        <span className="font-semibold text-primary">
+                            {notification.user.name}
+                        </span>
+                        {notification.user.isVerified && (
+                          <VerifiedBadgeIcon className="inline-block h-3.5 w-3.5" />
+                        )}
+                    </div>
                 )}
-                {notification.user.isVerified && (
-                  <VerifiedBadgeIcon className="inline-block h-3.5 w-3.5 mx-0.5" />
+                 {notification.actorName && !notification.user && (
+                  <span className="font-semibold text-primary">{notification.actorName}</span>
                 )}
-                {' '}
-              </>
-            ) : notification.actorName ? (
-              <>
-                <span className="font-semibold text-primary">{notification.actorName}</span>
-                {' '}
-              </>
-            ) : null}
-            {notification.message}
-          </div>
+                <span className="text-foreground/90">{notification.message}</span>
+            </div>
         </div>
 
         {notification.contentPreview && (
@@ -167,25 +161,20 @@ export function NotificationItem({ notification: initialNotification, currentLan
   const wrapperClassName = cn(
     "flex items-start space-x-3 rtl:space-x-reverse p-4 border-b border-border transition-colors duration-200",
     !notification.isRead ? "bg-primary/5 hover:bg-primary/10" : "hover:bg-muted/50",
-    "text-current no-underline cursor-pointer" 
+    "text-current no-underline",
+    notification.link ? "cursor-pointer" : ""
   );
 
   const commonInteractionProps = {
     onClick: handleInteraction,
     onKeyDown: (e: React.KeyboardEvent) => {
       if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        handleInteraction();
-        if (!(e.currentTarget instanceof HTMLAnchorElement) && !(e.currentTarget instanceof HTMLButtonElement) && e.currentTarget.getAttribute('role') === 'link') {
-        } else if (e.currentTarget instanceof HTMLElement && e.currentTarget.getAttribute('role') === 'button') {
-        }
+        handleInteraction(e);
       }
     },
-    role: "button", 
     tabIndex: 0,
     "aria-label": currentLanguage === 'ar' ? `إشعار: ${notification.message}` : `Notification: ${notification.message}`,
   };
-  
 
   if (notification.link) {
     const isExternal = notification.link.startsWith('http');
@@ -198,7 +187,7 @@ export function NotificationItem({ notification: initialNotification, currentLan
           className={wrapperClassName}
           {...commonInteractionProps}
         >
-          {renderInnerContent(true)}
+          {renderInnerContent()}
         </a>
       );
     } else {
@@ -206,13 +195,9 @@ export function NotificationItem({ notification: initialNotification, currentLan
         <Link
           href={notification.link}
           className={wrapperClassName}
-          onClick={commonInteractionProps.onClick}
-          onKeyDown={commonInteractionProps.onKeyDown}
-          role={commonInteractionProps.role}
-          tabIndex={commonInteractionProps.tabIndex}
-          aria-label={commonInteractionProps['aria-label']}
+          {...commonInteractionProps}
         >
-          {renderInnerContent(true)}
+          {renderInnerContent()}
         </Link>
       );
     }
@@ -220,10 +205,11 @@ export function NotificationItem({ notification: initialNotification, currentLan
 
   return (
     <div
+      role="button"
       className={wrapperClassName}
       {...commonInteractionProps}
     >
-      {renderInnerContent(false)}
+      {renderInnerContent()}
     </div>
   );
 }

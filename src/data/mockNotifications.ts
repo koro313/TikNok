@@ -20,7 +20,7 @@ export const mockNotifications: Notification[] = [
     message: 'بدأ بمتابعتك.',
     timestamp: getPastDate(0, 0, 5), // 5 minutes ago
     isRead: false,
-    link: `/profile?userId=${mockUsers.user2.id}`, 
+    link: `/profile/${mockUsers.user2.username}`, 
   },
   {
     id: 'bot_follow_1',
@@ -29,7 +29,7 @@ export const mockNotifications: Notification[] = [
     message: 'بدأ بمتابعتك.',
     timestamp: getPastDate(0, 0, 7), // 7 minutes ago
     isRead: false,
-    link: `/profile?userId=${mockUsers.bot_EchoSphere.id}`,
+    link: `/profile/${mockUsers.bot_EchoSphere.username}`,
   },
   {
     id: '2',
@@ -122,7 +122,7 @@ export const mockNotifications: Notification[] = [
     contentPreview: 'مرحبًا! أردت أن أسألك عن...',
     timestamp: getPastDate(2, 2), // 2 days 2 hours ago
     isRead: false,
-    link: `/messages/${mockUsers.user3.id}`, 
+    link: `/inbox`, 
   },
   {
     id: '8',
@@ -142,7 +142,7 @@ export const mockNotifications: Notification[] = [
     contentPreview: 'تحقق من الميزات الجديدة والتحسينات.',
     timestamp: getPastDate(4, 0 ,0), // 4 days ago
     isRead: false,
-    link: '/whats-new', 
+    link: '/', 
   },
   {
     id: '10',
@@ -159,7 +159,7 @@ export const mockNotifications: Notification[] = [
     contentPreview: 'لقد تلقينا بلاغات تفيد بأن محتواك قد خالف إرشادات المجتمع. يرجى مراجعة إرشاداتنا.',
     timestamp: getPastDate(6, 0 ,0), // 6 days ago
     isRead: false,
-    link: '/community-guidelines', 
+    link: '/privacy-policy', 
   },
   {
     id: '12',
