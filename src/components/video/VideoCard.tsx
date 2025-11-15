@@ -287,9 +287,7 @@ export function VideoCard({ video, onSendGift, userHCoins }: VideoCardProps) {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-            // We only autoplay if the user has interacted with the page before.
-            // A simple click on the video will set isPlaying to true and start playback.
-            // This avoids browser autoplay restrictions.
+            videoElement.play().catch(() => setIsPlaying(false));
         } else {
           videoElement.pause();
         }
