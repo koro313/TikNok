@@ -71,7 +71,7 @@ let liveGiftsData: LiveGift[] = [
     priceHCoins: 10000,
     category: 'Premium',
     animationType: 'premium',
-    premiumAnimationUrl: 'https://videos.pexels.com/video-files/3254011/3254011-hd_1080_1920_30fps.mp4',
+    premiumAnimationUrl: "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
   },
   {
     id: 'gift_large_lion',
@@ -81,7 +81,7 @@ let liveGiftsData: LiveGift[] = [
     priceHCoins: 30000,
     category: 'Premium',
     animationType: 'premium',
-    premiumAnimationUrl: 'https://videos.pexels.com/video-files/857395/857395-hd_1920_1080_25fps.mp4',
+    premiumAnimationUrl: "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
   },
   {
     id: 'gift_sportscar',
@@ -91,7 +91,7 @@ let liveGiftsData: LiveGift[] = [
     priceHCoins: 20000,
     category: 'Premium',
     animationType: 'premium',
-    premiumAnimationUrl: 'https://videos.pexels.com/video-files/5046244/5046244-hd_1920_1080_25fps.mp4',
+    premiumAnimationUrl: "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
   },
   {
     id: 'gift_private_jet',
@@ -101,7 +101,7 @@ let liveGiftsData: LiveGift[] = [
     priceHCoins: 25000,
     category: 'Premium',
     animationType: 'premium',
-    premiumAnimationUrl: 'https://videos.pexels.com/video-files/5899268/5899268-hd_1920_1080_25fps.mp4',
+    premiumAnimationUrl: "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
   },
   {
     id: 'gift_private_yacht',
@@ -111,7 +111,7 @@ let liveGiftsData: LiveGift[] = [
     priceHCoins: 35000,
     category: 'Premium',
     animationType: 'premium',
-    premiumAnimationUrl: 'https://videos.pexels.com/video-files/7882269/7882269-uhd_3840_2160_25fps.mp4',
+    premiumAnimationUrl: "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
   },
   {
     id: 'gift_cruise_ship',
@@ -121,7 +121,7 @@ let liveGiftsData: LiveGift[] = [
     priceHCoins: 40000,
     category: 'Premium',
     animationType: 'premium',
-    premiumAnimationUrl: 'https://videos.pexels.com/video-files/3889552/3889552-hd_1920_1080_25fps.mp4',
+    premiumAnimationUrl: "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
   },
   {
     id: 'gift_fire_dragon',
@@ -131,7 +131,7 @@ let liveGiftsData: LiveGift[] = [
     priceHCoins: 50000,
     category: 'Premium',
     animationType: 'premium',
-    premiumAnimationUrl: 'https://videos.pexels.com/video-files/853874/853874-hd_1920_1080_25fps.mp4',
+    premiumAnimationUrl: "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
   },
   {
     id: 'gift_legendary_dragon',
@@ -141,7 +141,7 @@ let liveGiftsData: LiveGift[] = [
     priceHCoins: 62000,
     category: 'Premium',
     animationType: 'premium',
-    premiumAnimationUrl: 'https://videos.pexels.com/video-files/853874/853874-hd_1920_1080_25fps.mp4',
+    premiumAnimationUrl: "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
   },
 ];
 
