@@ -36,7 +36,7 @@ export const mockUsers: Record<string, User> = {
     following: 800,
     totalLikes: 950000,
     bio: 'Exploring the world of flavors. Join my culinary adventures! 🍜🍰 #FoodBlog #Delicious #HomeCooking. Max 100 words. What is your favorite dish?',
-    isVerified: false,
+    isVerified: true,
   },
   user4: {
     id: 'user4',
@@ -48,7 +48,7 @@ export const mockUsers: Record<string, User> = {
     following: 210,
     totalLikes: 450000,
     bio: 'Discovering art in everyday life. Curator of cool stuff. Lover of museums and street art. What is your favorite piece?',
-    isVerified: false,
+    isVerified: true,
   },
   user5: {
     id: 'user5',
@@ -84,7 +84,7 @@ export const mockUsers: Record<string, User> = {
     following: Math.floor(Math.random() * 100),
     totalLikes: Math.floor(Math.random() * 5000),
     bio: 'Crafting comments, sparking joy! Here to engage and appreciate great content. 📝💬 #PositiveVibesOnly #Engage. I am an automated assistant.',
-    isVerified: false,
+    isVerified: true,
   },
   bot_TrendSpark: {
     id: 'bot_TrendSpark',
@@ -96,6 +96,6 @@ export const mockUsers: Record<string, User> = {
     following: Math.floor(Math.random() * 50),
     totalLikes: Math.floor(Math.random() * 20000),
     bio: 'Igniting trends and sharing the best! Always on the lookout for the next viral wave. 🔥🚀 #TrendingNow #ViralBot. I am an automated assistant.',
-    isVerified: false,
+    isVerified: true,
   },
 };
