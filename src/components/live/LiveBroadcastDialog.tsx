@@ -251,7 +251,7 @@ export function LiveBroadcastDialog({ isOpen, onOpenChange }: LiveBroadcastDialo
                             )}
                             title={f.label}
                           >
-                            <Image src="/images/filter-thumbnail.jpg" alt={`Preview for ${f.label} filter`} width={48} height={48} className="w-full h-full object-cover" style={getFilterStyle(f.value)} />
+                            <Image src={f.imageUrl} alt={`Preview for ${f.label} filter`} width={48} height={48} className="w-full h-full object-cover" style={getFilterStyle(f.value)} />
                           </button>
                            <span className={cn(
                              "text-[10px] sm:text-xs font-medium transition-colors",
