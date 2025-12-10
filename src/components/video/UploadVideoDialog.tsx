@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef, ChangeEvent, useCallback } from 'react';
+import Image from 'next/image';
 import {
   Dialog,
   DialogContent,
@@ -9,33 +10,19 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Loader2, X, Music2, SwitchCamera, SlidersHorizontal, Wand2, Sparkles, Timer as TimerIcon, ImageIcon, UploadCloud, CircleOff, CameraOff } from 'lucide-react';
+import { Loader2, X, Music2, SwitchCamera, SlidersHorizontal, Wand2, Sparkles, Timer as TimerIcon, ImageIcon, UploadCloud, CameraOff } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 import { cn } from '@/lib/utils';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
-import type { VideoFilter } from '@/lib/types';
 import { VideoPlayerWithFilters } from './VideoPlayerWithFilters';
+import { videoFiltersList, getFilterStyle, type VideoFilter } from '@/lib/videoFilters';
+
 
 interface UploadVideoDialogProps {
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
   onGoLiveClick: () => void;
 }
-
-const videoFiltersList: { label: string; value: VideoFilter, category: 'Creative' | 'Beauty' }[] = [
-  { label: 'Normal', value: 'none', category: 'Creative' },
-  { label: 'Skin Smooth', value: 'contrast-saturate', category: 'Beauty' },
-  { label: 'Radiant Glow', value: 'brightness-saturate', category: 'Beauty' },
-  { label: 'Makeup', value: 'hue-saturate', category: 'Beauty' },
-  { label: 'Grayscale', value: 'grayscale', category: 'Creative' },
-  { label: 'Sepia', value: 'sepia', category: 'Creative' },
-  { label: 'Invert', value: 'invert', category: 'Creative' },
-  { label: 'Bright', value: 'brightness', category: 'Creative' },
-  { label: 'Contrast', value: 'contrast', category: 'Creative' },
-  { label: 'Saturate', value: 'saturate', category: 'Creative' },
-  { label: 'Blur', value: 'blur', category: 'Creative' },
-  { label: 'Hue', value: 'hue-rotate', category: 'Creative' },
-];
 
 const TIKTOK_UI_MODES = [
   { id: '10m_mode', label: '١٠ د' },
@@ -267,20 +254,24 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
                 <ScrollArea className="w-full whitespace-nowrap -mx-1 px-1">
                   <div className="flex space-x-2 pb-2">
                     {filteredFilters.map((f) => (
-                      <button
-                        key={f.value}
-                        data-filter={f.value}
-                        onClick={handleFilterClick}
-                        className={cn(
-                          "w-14 h-14 sm:w-16 sm:h-16 rounded-full flex flex-col items-center justify-center text-[10px] sm:text-xs text-white focus:outline-none transition-all duration-200 shrink-0",
-                          "bg-black/40 backdrop-blur-sm hover:bg-black/50 shadow-md",
-                          currentVideoFilter === f.value && "ring-2 ring-primary scale-105"
-                        )}
-                        title={f.label}
-                      >
-                        {f.category === 'Beauty' ? <Sparkles size={16} className="mb-0.5 text-primary"/> : f.value === 'none' ? <CircleOff size={16} className="mb-0.5 text-gray-400"/> : <Wand2 size={16} className="mb-0.5 text-primary"/>}
-                        <span className="truncate w-full px-0.5">{f.label}</span>
-                      </button>
+                      <div key={f.value} className="flex flex-col items-center gap-1.5 shrink-0">
+                        <button
+                          data-filter={f.value}
+                          onClick={handleFilterClick}
+                          className={cn(
+                            "w-14 h-14 rounded-md flex items-center justify-center text-xs text-white focus:outline-none transition-all duration-200 overflow-hidden",
+                            "bg-black/20 backdrop-blur-sm hover:bg-black/40 border border-transparent shadow-md",
+                            currentVideoFilter === f.value && "ring-2 ring-primary border-primary"
+                          )}
+                          title={f.label}
+                        >
+                          <Image src="/images/filter-thumbnail.jpg" alt={`Preview for ${f.label} filter`} width={56} height={56} className="w-full h-full object-cover" style={getFilterStyle(f.value)} />
+                        </button>
+                         <span className={cn(
+                           "text-[10px] sm:text-xs font-medium transition-colors",
+                           currentVideoFilter === f.value ? "text-primary" : "text-white/80"
+                          )}>{f.label}</span>
+                      </div>
                     ))}
                   </div>
                   <ScrollBar orientation="horizontal" className="h-1.5 [&>div]:bg-white/40"/>
