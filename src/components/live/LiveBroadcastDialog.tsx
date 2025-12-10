@@ -245,13 +245,13 @@ export function LiveBroadcastDialog({ isOpen, onOpenChange }: LiveBroadcastDialo
                             data-filter={f.value}
                             onClick={handleFilterClick}
                             className={cn(
-                              "w-14 h-14 rounded-md flex items-center justify-center text-xs text-white focus:outline-none transition-all duration-200 overflow-hidden",
-                              "bg-black/20 backdrop-blur-sm hover:bg-black/40 border border-transparent shadow-md",
-                              currentVideoFilter === f.value && "ring-2 ring-primary border-primary"
+                              "w-12 h-12 rounded-full flex items-center justify-center text-xs text-white focus:outline-none transition-all duration-200 overflow-hidden",
+                              "bg-black/20 backdrop-blur-sm hover:bg-black/40 border-2 border-transparent shadow-md",
+                              currentVideoFilter === f.value && "border-primary"
                             )}
                             title={f.label}
                           >
-                            <Image src="/images/filter-thumbnail.jpg" alt={`Preview for ${f.label} filter`} width={56} height={56} className="w-full h-full object-cover" style={getFilterStyle(f.value)} />
+                            <Image src="/images/filter-thumbnail.jpg" alt={`Preview for ${f.label} filter`} width={48} height={48} className="w-full h-full object-cover" style={getFilterStyle(f.value)} />
                           </button>
                            <span className={cn(
                              "text-[10px] sm:text-xs font-medium transition-colors",
