@@ -9,11 +9,12 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Loader2, X, Music2, SwitchCamera, SlidersHorizontal, Wand2, Sparkles, Timer as TimerIcon, ImageIcon, UploadCloud, CircleOff } from 'lucide-react';
+import { Loader2, X, Music2, SwitchCamera, SlidersHorizontal, Wand2, Sparkles, Timer as TimerIcon, ImageIcon, UploadCloud, CircleOff, CameraOff } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 import { cn } from '@/lib/utils';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import type { VideoFilter } from '@/lib/types';
+import { VideoPlayerWithFilters } from './VideoPlayerWithFilters';
 
 interface UploadVideoDialogProps {
   isOpen: boolean;
@@ -36,21 +37,6 @@ const videoFiltersList: { label: string; value: VideoFilter, category: 'Creative
   { label: 'Hue', value: 'hue-rotate', category: 'Creative' },
 ];
 
-const getFilterStyle = (f: VideoFilter): React.CSSProperties => {
-    switch (f) {
-      case 'none': return { filter: 'none' };
-      case 'grayscale': case 'sepia': case 'invert': case 'saturate': case 'contrast':
-        return { filter: `${f}(100%)` };
-      case 'brightness': return { filter: `${f}(150%)` };
-      case 'blur': return { filter: `${f}(3px)` };
-      case 'hue-rotate': return { filter: `${f}(90deg)` };
-      case 'contrast-saturate': return { filter: 'contrast(110%) saturate(110%)' };
-      case 'brightness-saturate': return { filter: 'brightness(110%) saturate(120%)' };
-      case 'hue-saturate': return { filter: 'hue-rotate(-5deg) saturate(115%)' };
-      default: return { filter: 'none' };
-    }
-};
-
 const TIKTOK_UI_MODES = [
   { id: '10m_mode', label: '١٠ د' },
   { id: '60s_mode', label: '٦٠ ث' },
@@ -69,7 +55,7 @@ const RIGHT_TOOLBAR_ITEMS = [
 
 export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: UploadVideoDialogProps) {
   const { toast } = useToast();
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoSrc, setVideoSrc] = useState<string | null>(null);
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
   const [isRecording, setIsRecording] = useState<boolean>(false);
   const [activeMode, setActiveMode] = useState<string>('photo_mode');
@@ -115,14 +101,16 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
 
   useEffect(() => {
     let stream: MediaStream | null = null;
+    let videoStreamUrl: string | null = null;
+    
     if (isOpen) {
       const getCameraPermission = async () => {
         try {
           stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          videoStreamUrl = URL.createObjectURL(stream);
+          setVideoSrc(videoStreamUrl);
           setHasCameraPermission(true);
-          if (videoRef.current) {
-            videoRef.current.srcObject = stream;
-          }
+
         } catch (error) {
           console.error('Error accessing camera/microphone:', error);
           setHasCameraPermission(false);
@@ -136,15 +124,14 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
       getCameraPermission();
     }
   
-    // Cleanup function
     return () => {
       if (stream) {
         stream.getTracks().forEach(track => track.stop());
       }
-      if(videoRef.current) {
-        videoRef.current.srcObject = null;
+      if (videoStreamUrl) {
+          URL.revokeObjectURL(videoStreamUrl);
       }
-      // Reset state on close
+      setVideoSrc(null);
       setHasCameraPermission(null);
       setIsRecording(false);
       setActiveMode('photo_mode');
@@ -199,17 +186,8 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
           </DialogDescription>
         </DialogHeader>
         <div className="relative w-full h-full">
-          {/* Camera Preview (Background) */}
-          <video
-            ref={videoRef}
-            className="absolute inset-0 w-full h-full object-cover"
-            style={getFilterStyle(currentVideoFilter)}
-            autoPlay
-            muted
-            playsInline
-          />
+          <VideoPlayerWithFilters src={videoSrc} filter={currentVideoFilter} className="absolute inset-0 w-full h-full object-cover" />
           
-          {/* Permission States Overlay */}
           {hasCameraPermission === null && (
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/80 z-50">
               <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
@@ -218,7 +196,7 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
           )}
           {hasCameraPermission === false && (
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-destructive/90 p-4 z-50 text-destructive-foreground">
-              <X className="h-16 w-16 mb-4" />
+              <CameraOff className="h-16 w-16 mb-4" />
               <h3 className="text-xl font-semibold">Camera Access Denied</h3>
               <p className="text-center text-sm mt-1">
                 Please allow camera access.
@@ -226,7 +204,6 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
             </div>
           )}
 
-          {/* Top Controls */}
           <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center z-30">
             <Button 
               variant="ghost" 
@@ -248,7 +225,6 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
             <div className="w-8 h-8"></div>
           </div>
 
-          {/* Right Vertical Toolbar */}
           {hasCameraPermission && (
             <div className="absolute right-3 sm:right-4 top-1/4 space-y-6 z-30">
               {RIGHT_TOOLBAR_ITEMS.map(item => (
@@ -268,12 +244,10 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
             </div>
           )}
           
-          {/* Bottom Area */}
           <div className="absolute bottom-0 left-0 right-0 z-30 pb-3 pt-2 px-4 space-y-3 bg-gradient-to-t from-black/80 via-black/40 to-transparent">
             
             {hasCameraPermission && (
               <>
-                {/* Filter Tray */}
                 <div className="flex justify-center items-center gap-4 mb-2">
                     <Button 
                         variant={activeFilterCategory === 'Beauty' ? 'secondary' : 'ghost'} 
@@ -314,7 +288,6 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
                   <ScrollBar orientation="horizontal" className="h-1.5 [&>div]:bg-white/40"/>
                 </ScrollArea>
 
-                {/* Mode/Duration Selectors */}
                 <ScrollArea className="w-full whitespace-nowrap -mx-2 px-2">
                   <div className="flex justify-center items-center space-x-4 pb-1">
                     {TIKTOK_UI_MODES.map((mode) => (
@@ -336,7 +309,6 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
                   <ScrollBar orientation="horizontal" className="h-0"/>
                 </ScrollArea>
 
-                {/* Main Action Buttons (Effects, Record, Upload) */}
                 <div className="flex items-center justify-around pt-1 pb-4">
                   <div className="flex flex-col items-center w-20">
                     <Button variant="ghost" className="text-white hover:bg-black/30 h-12 w-12 p-0 rounded-lg bg-black/20 backdrop-blur-sm" onClick={handleEffectsClick}>
@@ -375,7 +347,6 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
                   </div>
                 </div>
 
-                {/* Bottom Tabs */}
                 <div className="flex justify-center items-center space-x-12 text-base font-bold">
                     <button onClick={() => setActiveBottomTab('post')} className={cn("transition-colors", activeBottomTab === 'post' ? 'text-white' : 'text-white/60')}>
                         منشور
