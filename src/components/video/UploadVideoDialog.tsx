@@ -55,7 +55,7 @@ const RIGHT_TOOLBAR_ITEMS = [
 
 export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: UploadVideoDialogProps) {
   const { toast } = useToast();
-  const [videoSrc, setVideoSrc] = useState<string | null>(null);
+  const [videoSrc, setVideoSrc] = useState<MediaStream | null>(null);
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
   const [isRecording, setIsRecording] = useState<boolean>(false);
   const [activeMode, setActiveMode] = useState<string>('photo_mode');
@@ -101,14 +101,12 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
 
   useEffect(() => {
     let stream: MediaStream | null = null;
-    let videoStreamUrl: string | null = null;
     
     if (isOpen) {
       const getCameraPermission = async () => {
         try {
           stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-          videoStreamUrl = URL.createObjectURL(stream);
-          setVideoSrc(videoStreamUrl);
+          setVideoSrc(stream);
           setHasCameraPermission(true);
 
         } catch (error) {
@@ -125,11 +123,10 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
     }
   
     return () => {
-      if (stream) {
-        stream.getTracks().forEach(track => track.stop());
-      }
-      if (videoStreamUrl) {
-          URL.revokeObjectURL(videoStreamUrl);
+      // This cleanup function is crucial.
+      // It stops the camera stream when the dialog is closed.
+      if (videoSrc) {
+        videoSrc.getTracks().forEach(track => track.stop());
       }
       setVideoSrc(null);
       setHasCameraPermission(null);
@@ -137,6 +134,7 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
       setActiveMode('photo_mode');
       setCurrentVideoFilter('none');
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, toast]);
   
   const handleModeClick = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {

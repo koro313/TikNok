@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 import React, { useRef, useEffect } from 'react';
 
 interface VideoPlayerWithFiltersProps {
-  src: string | null;
+  src: MediaStream | null;
   filter: VideoFilter;
   className?: string;
 }
@@ -31,13 +31,15 @@ export function VideoPlayerWithFilters({ src, filter, className }: VideoPlayerWi
   useEffect(() => {
     const videoElement = videoRef.current;
     if (videoElement) {
-        videoElement.src = src || '';
         if (src) {
+           videoElement.srcObject = src;
            videoElement.play().catch(e => {
                 if (e.name !== 'AbortError') {
                     console.error("Video failed to play:", e);
                 }
            });
+        } else {
+            videoElement.srcObject = null;
         }
     }
   }, [src]);
@@ -47,7 +49,7 @@ export function VideoPlayerWithFilters({ src, filter, className }: VideoPlayerWi
   if (!src) {
     return (
       <div className={cn("aspect-video w-full bg-muted flex items-center justify-center rounded-lg", className)}>
-        <p className="text-muted-foreground">Requesting camera...</p>
+        {/* This part is now mostly handled by the parent component's loading state */}
       </div>
     );
   }
@@ -56,7 +58,7 @@ export function VideoPlayerWithFilters({ src, filter, className }: VideoPlayerWi
     <div className={cn("relative w-full h-full overflow-hidden", className)}>
       <video
         ref={videoRef}
-        key={src} 
+        key={src.id} 
         className="absolute inset-0 h-full w-full object-cover transition-all duration-300 ease-in-out"
         style={filterStyle}
         loop
