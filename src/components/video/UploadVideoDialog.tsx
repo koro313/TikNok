@@ -9,16 +9,47 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Loader2, X, Music2, SwitchCamera, SlidersHorizontal, Wand2, Sparkles, Timer as TimerIcon, ImageIcon, UploadCloud } from 'lucide-react';
+import { Loader2, X, Music2, SwitchCamera, SlidersHorizontal, Wand2, Sparkles, Timer as TimerIcon, ImageIcon, UploadCloud, CircleOff } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 import { cn } from '@/lib/utils';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
+import type { VideoFilter } from '@/lib/types';
 
 interface UploadVideoDialogProps {
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
   onGoLiveClick: () => void;
 }
+
+const videoFiltersList: { label: string; value: VideoFilter, category: 'Creative' | 'Beauty' }[] = [
+  { label: 'Normal', value: 'none', category: 'Creative' },
+  { label: 'Skin Smooth', value: 'contrast-saturate', category: 'Beauty' },
+  { label: 'Radiant Glow', value: 'brightness-saturate', category: 'Beauty' },
+  { label: 'Makeup', value: 'hue-saturate', category: 'Beauty' },
+  { label: 'Grayscale', value: 'grayscale', category: 'Creative' },
+  { label: 'Sepia', value: 'sepia', category: 'Creative' },
+  { label: 'Invert', value: 'invert', category: 'Creative' },
+  { label: 'Bright', value: 'brightness', category: 'Creative' },
+  { label: 'Contrast', value: 'contrast', category: 'Creative' },
+  { label: 'Saturate', value: 'saturate', category: 'Creative' },
+  { label: 'Blur', value: 'blur', category: 'Creative' },
+  { label: 'Hue', value: 'hue-rotate', category: 'Creative' },
+];
+
+const getFilterStyle = (f: VideoFilter): React.CSSProperties => {
+    switch (f) {
+      case 'none': return { filter: 'none' };
+      case 'grayscale': case 'sepia': case 'invert': case 'saturate': case 'contrast':
+        return { filter: `${f}(100%)` };
+      case 'brightness': return { filter: `${f}(150%)` };
+      case 'blur': return { filter: `${f}(3px)` };
+      case 'hue-rotate': return { filter: `${f}(90deg)` };
+      case 'contrast-saturate': return { filter: 'contrast(110%) saturate(110%)' };
+      case 'brightness-saturate': return { filter: 'brightness(110%) saturate(120%)' };
+      case 'hue-saturate': return { filter: 'hue-rotate(-5deg) saturate(115%)' };
+      default: return { filter: 'none' };
+    }
+};
 
 const TIKTOK_UI_MODES = [
   { id: '10m_mode', label: '١٠ د' },
@@ -44,6 +75,9 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
   const [activeMode, setActiveMode] = useState<string>('photo_mode');
   const [activeBottomTab, setActiveBottomTab] = useState<string>('post');
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [currentVideoFilter, setCurrentVideoFilter] = useState<VideoFilter>('none');
+  const [activeFilterCategory, setActiveFilterCategory] = useState<'Creative' | 'Beauty'>('Beauty');
+
 
   const handleOpenChangeInternal = useCallback((open: boolean) => {
     onOpenChange(open);
@@ -114,6 +148,7 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
       setHasCameraPermission(null);
       setIsRecording(false);
       setActiveMode('photo_mode');
+      setCurrentVideoFilter('none');
     };
   }, [isOpen, toast]);
   
@@ -137,6 +172,23 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
   const handleUploadClick = useCallback(() => fileInputRef.current?.click(), []);
   const handleAddSoundClick = useCallback(() => handlePlaceholderClick('Add Sound'), [handlePlaceholderClick]);
 
+  const handleFilterClick = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
+    const filter = event.currentTarget.dataset.filter as VideoFilter | undefined;
+    const label = event.currentTarget.title;
+    if (filter) {
+        setCurrentVideoFilter(filter);
+        if (filter !== 'none') {
+          toast({
+            title: `${label} filter applied`,
+            description: "This is a visual placeholder for a real AI filter.",
+            duration: 2000
+          })
+        }
+    }
+  }, [toast]);
+
+  const filteredFilters = videoFiltersList.filter(f => f.category === activeFilterCategory);
+
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChangeInternal}>
       <DialogContent className="p-0 m-0 w-full h-full max-w-full max-h-full sm:rounded-none bg-black text-white overflow-hidden shadow-2xl">
@@ -151,6 +203,7 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
           <video
             ref={videoRef}
             className="absolute inset-0 w-full h-full object-cover"
+            style={getFilterStyle(currentVideoFilter)}
             autoPlay
             muted
             playsInline
@@ -216,10 +269,51 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
           )}
           
           {/* Bottom Area */}
-          <div className="absolute bottom-0 left-0 right-0 z-30 pb-3 pt-2 px-4 space-y-4 bg-gradient-to-t from-black/80 via-black/40 to-transparent">
+          <div className="absolute bottom-0 left-0 right-0 z-30 pb-3 pt-2 px-4 space-y-3 bg-gradient-to-t from-black/80 via-black/40 to-transparent">
             
             {hasCameraPermission && (
               <>
+                {/* Filter Tray */}
+                <div className="flex justify-center items-center gap-4 mb-2">
+                    <Button 
+                        variant={activeFilterCategory === 'Beauty' ? 'secondary' : 'ghost'} 
+                        size="sm" 
+                        className="rounded-full text-xs h-7 px-3 bg-black/40 text-white backdrop-blur-sm"
+                        onClick={() => setActiveFilterCategory('Beauty')}
+                    >
+                        Beauty
+                    </Button>
+                    <Button 
+                        variant={activeFilterCategory === 'Creative' ? 'secondary' : 'ghost'} 
+                        size="sm"
+                        className="rounded-full text-xs h-7 px-3 bg-black/40 text-white backdrop-blur-sm"
+                        onClick={() => setActiveFilterCategory('Creative')}
+                    >
+                        Creative
+                    </Button>
+                </div>
+                <ScrollArea className="w-full whitespace-nowrap -mx-1 px-1">
+                  <div className="flex space-x-2 pb-2">
+                    {filteredFilters.map((f) => (
+                      <button
+                        key={f.value}
+                        data-filter={f.value}
+                        onClick={handleFilterClick}
+                        className={cn(
+                          "w-14 h-14 sm:w-16 sm:h-16 rounded-full flex flex-col items-center justify-center text-[10px] sm:text-xs text-white focus:outline-none transition-all duration-200 shrink-0",
+                          "bg-black/40 backdrop-blur-sm hover:bg-black/50 shadow-md",
+                          currentVideoFilter === f.value && "ring-2 ring-primary scale-105"
+                        )}
+                        title={f.label}
+                      >
+                        {f.category === 'Beauty' ? <Sparkles size={16} className="mb-0.5 text-primary"/> : f.value === 'none' ? <CircleOff size={16} className="mb-0.5 text-gray-400"/> : <Wand2 size={16} className="mb-0.5 text-primary"/>}
+                        <span className="truncate w-full px-0.5">{f.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <ScrollBar orientation="horizontal" className="h-1.5 [&>div]:bg-white/40"/>
+                </ScrollArea>
+
                 {/* Mode/Duration Selectors */}
                 <ScrollArea className="w-full whitespace-nowrap -mx-2 px-2">
                   <div className="flex justify-center items-center space-x-4 pb-1">
@@ -261,7 +355,7 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
                       "h-full w-full rounded-full border-[6px] border-white flex items-center justify-center transition-all duration-200",
                       isRecording ? "bg-transparent border-white/70" : "bg-transparent hover:border-gray-300",
                     )}>
-                      {isRecording && <div className="h-8 w-8 bg-red-500 rounded-md"></div>}
+                      {!isRecording && <div className="h-full w-full rounded-full bg-red-500"></div>}
                     </div>
                   </Button>
                   
