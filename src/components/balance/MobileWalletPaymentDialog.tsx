@@ -27,8 +27,8 @@ interface MobileWalletPaymentDialogProps {
 
 const walletDetails = {
     'Zain Cash': {
-        identifier: "+9647800000000",
-        qrData: "+9647800000000", // The provided QR code resolves to this
+        identifier: "+9647833133333",
+        qrData: "+9647833133333",
         instructions: {
             ar: ["افتح تطبيق Zain Cash.", "اختر 'دفع للتاجر' أو 'تحويل أموال'.", "امسح رمز الاستجابة السريعة أو أدخل الرقم يدويًا.", "تأكد من المبلغ وأكمل الدفع."],
             en: ["Open your Zain Cash app.", "Select 'Pay Merchant' or 'Send Money'.", "Scan the QR code or enter the number manually.", "Confirm the amount and complete the payment."]
