@@ -30,7 +30,7 @@ const walletDetails = {
     'Zain Cash': {
         identifier: "009647814913209",
         // Using a direct link to the specific hosted QR code image.
-        qrData: "https://placehold.co/250x250/ffffff/000000/png?text=%20&font=sans&data=009647814913209",
+        qrData: "009647814913209",
         qrImageUrl: "https://placehold.co/250x250/ffffff/000000/png?text=%20&font=sans&data=009647814913209",
         instructions: {
             ar: ["امسح الرمز ضوئيًا باستخدام تطبيق Zain Cash.", "أو أدخل رقم الهاتف يدويًا.", "تأكد من إرسال المبلغ الصحيح لإتمام عملية الشراء."],
