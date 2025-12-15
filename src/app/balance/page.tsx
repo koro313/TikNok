@@ -30,6 +30,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
+import { cn } from '@/lib/utils';
 
 
 const currentLanguage: 'ar' | 'en' = 'ar';
@@ -282,6 +283,16 @@ const BalancePage = () => {
   const handleGetSupport = useCallback(() => {
     handleShowInfoDialog('getSupportTitle', 'getSupportDesc');
   }, [handleShowInfoDialog]);
+  
+  const isCustomAmountValid = parseFloat(usdToSpend) >= MIN_PURCHASE_USD && parseFloat(usdToSpend) <= MAX_PURCHASE_USD;
+
+  const paymentMethods = [
+    { name: balanceTranslations.bankCards[currentLanguage], icon: CreditCard, details: "Visa, MasterCard" },
+    { name: balanceTranslations.mobileWallets[currentLanguage], icon: Smartphone, details: "Zain Cash, Asia Hawala, Swig Master", customIcon: SwigMasterIcon },
+    { name: balanceTranslations.crypto[currentLanguage], icon: Bitcoin, details: "Bitcoin, Ethereum, USDT" },
+    { name: balanceTranslations.bankTransfer[currentLanguage], icon: Landmark, details: balanceTranslations.comingSoon[currentLanguage], enabled: false },
+    { name: balanceTranslations.exclusiveAgents[currentLanguage], icon: UserSquare, details: balanceTranslations.comingSoon[currentLanguage], enabled: false },
+  ];
 
   return (
     <>
@@ -413,7 +424,7 @@ const BalancePage = () => {
               <p className="text-xs text-muted-foreground">{balanceTranslations.bonusAppliedNote[currentLanguage]}</p>
             </CardContent>
             <CardFooter>
-              <Button onClick={handleCustomAmountBuy} className="w-full" disabled={!usdToSpend || parseFloat(usdToSpend) < MIN_PURCHASE_USD || parseFloat(usdToSpend) > MAX_PURCHASE_USD}>
+              <Button onClick={handleCustomAmountBuy} className="w-full" disabled={!isCustomAmountValid}>
                 <ShoppingCart className="mr-2 rtl:ml-2 h-4 w-4" />
                 {balanceTranslations.buyNow[currentLanguage]} <HCoinIcon className="h-4 w-4 ml-1" />
               </Button>
@@ -433,41 +444,37 @@ const BalancePage = () => {
               <CardDescription>{balanceTranslations.paymentMethodsDesc[currentLanguage]}</CardDescription>
             </CardHeader>
             <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              <div className="p-3 border rounded-lg hover:shadow-md transition-shadow">
-                <h4 className="font-semibold text-md mb-2 flex items-center gap-2"><CreditCard className="h-5 w-5 text-primary" />{balanceTranslations.bankCards[currentLanguage]}</h4>
-                <div className="flex items-center gap-4 pl-7">
-                  <span className="text-sm font-medium">Visa, MasterCard</span>
-                </div>
-              </div>
-              <div className="p-3 border rounded-lg hover:shadow-md transition-shadow">
-                <h4 className="font-semibold text-md mb-2 flex items-center gap-2"><Smartphone className="h-5 w-5 text-primary" />{balanceTranslations.mobileWallets[currentLanguage]}</h4>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pl-7">
-                  <span className="text-sm font-medium">Zain Cash</span>
-                  <span className="text-sm font-medium">Asia Hawala</span>
-                   <span className="text-sm font-medium flex items-center gap-1.5"><SwigMasterIcon className="h-4 w-4"/>Swig Master</span>
-                </div>
-              </div>
-              <div className="p-3 border rounded-lg hover:shadow-md transition-shadow">
-                <h4 className="font-semibold text-md mb-2 flex items-center gap-2"><Bitcoin className="h-5 w-5 text-primary" />{balanceTranslations.crypto[currentLanguage]}</h4>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pl-7">
-                  <span className="text-sm font-medium">Bitcoin</span>
-                  <span className="text-sm font-medium">Ethereum</span>
-                   <span className="text-sm font-medium">USDT</span>
-                </div>
-              </div>
-              <div className="p-3 border rounded-lg hover:shadow-md transition-shadow">
-                <h4 className="font-semibold text-md mb-2 flex items-center gap-2"><Landmark className="h-5 w-5 text-primary" />{balanceTranslations.bankTransfer[currentLanguage]}</h4>
-                <div className="flex items-center gap-4 pl-7">
-                  <span className="text-sm font-medium text-muted-foreground">{balanceTranslations.comingSoon[currentLanguage]}</span>
-                </div>
-              </div>
-              <div className="p-3 border rounded-lg hover:shadow-md transition-shadow">
-                <h4 className="font-semibold text-md mb-2 flex items-center gap-2"><UserSquare className="h-5 w-5 text-primary" />{balanceTranslations.exclusiveAgents[currentLanguage]}</h4>
-                 <div className="flex items-center gap-4 pl-7">
-                  <span className="text-sm font-medium text-muted-foreground">{balanceTranslations.comingSoon[currentLanguage]}</span>
-                </div>
-              </div>
+              {paymentMethods.map(method => (
+                <button
+                  key={method.name}
+                  onClick={handleCustomAmountBuy}
+                  disabled={method.enabled === false || !isCustomAmountValid}
+                  className={cn(
+                    "p-3 border rounded-lg hover:shadow-md transition-shadow text-left rtl:text-right",
+                    "disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none"
+                  )}
+                >
+                  <h4 className="font-semibold text-md mb-2 flex items-center gap-2">
+                    <method.icon className="h-5 w-5 text-primary" />{method.name}
+                  </h4>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pl-7 rtl:pl-0 rtl:pr-7">
+                    {method.details.split(', ').map((detail, i) => (
+                      <span key={i} className={cn("text-sm flex items-center gap-1.5", method.enabled === false ? "text-muted-foreground" : "font-medium")}>
+                        {detail === 'Swig Master' && <SwigMasterIcon className="h-4 w-4" />}
+                        {detail}
+                      </span>
+                    ))}
+                  </div>
+                </button>
+              ))}
             </CardContent>
+             {!isCustomAmountValid && (
+              <CardFooter>
+                <p className="text-xs text-destructive text-center w-full">
+                  {currentLanguage === 'ar' ? 'أدخل مبلغًا مخصصًا صالحًا (بين 10 و 10,000 دولار) لاستخدام طرق الدفع هذه.' : 'Enter a valid custom amount ($10-$10,000) to use these payment methods.'}
+                </p>
+              </CardFooter>
+             )}
           </Card>
         </section>
 
