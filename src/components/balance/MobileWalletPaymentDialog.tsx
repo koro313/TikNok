@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useCallback, useMemo } from 'react';
@@ -14,7 +13,6 @@ import { Button } from '@/components/ui/button';
 import { useToast } from "@/hooks/use-toast";
 import { Copy, Check, AlertTriangle } from 'lucide-react';
 import { Input } from '../ui/input';
-import Image from 'next/image';
 
 export type MobileWallet = 'Zain Cash' | 'Asia Hawala' | 'Swig Master';
 
@@ -29,9 +27,7 @@ interface MobileWalletPaymentDialogProps {
 const walletDetails = {
     'Zain Cash': {
         identifier: "009647814913209",
-        // Using a direct link to the specific hosted QR code image.
-        qrData: "009647814913209",
-        qrImageUrl: "https://placehold.co/250x250/ffffff/000000/png?text=%20&font=sans&data=009647814913209",
+        qrImageUrl: "https://i.ibb.co/6gS4g2j/zain-cash-qr.png",
         instructions: {
             ar: ["امسح الرمز ضوئيًا باستخدام تطبيق Zain Cash.", "أو أدخل رقم الهاتف يدويًا.", "تأكد من إرسال المبلغ الصحيح لإتمام عملية الشراء."],
             en: ["Scan the QR code with your Zain Cash app.", "Or enter the phone number manually.", "Ensure you send the correct amount to complete the purchase."]
@@ -39,7 +35,6 @@ const walletDetails = {
     },
     'Asia Hawala': {
         identifier: "009647700000000",
-        qrData: "009647700000000",
         qrImageUrl: "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=009647700000000&ecc=H&margin=10",
         instructions: {
             ar: ["امسح الرمز ضوئيًا باستخدام تطبيق Asia Hawala.", "أو أدخل رقم الهاتف يدويًا.", "هذه الميزة هي للعرض التوضيحي فقط."],
@@ -48,7 +43,6 @@ const walletDetails = {
     },
     'Swig Master': {
         identifier: "swig-master-demo",
-        qrData: "swig-master-demo-payment",
         qrImageUrl: "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=swig-master-demo-payment&ecc=H&margin=10",
         instructions: {
             ar: ["امسح الرمز ضوئيًا للدفع عبر Swig Master.", "هذه الميزة هي للعرض التوضيحي فقط."],
@@ -136,7 +130,7 @@ export function MobileWalletPaymentDialog({ isOpen, onOpenChange, amountUSD, wal
               <div className="text-center">
                 <p className="text-xs text-muted-foreground mb-2">{t.scanQr}</p>
                 <div className="bg-white p-2 rounded-lg inline-block border">
-                  <Image src={details.qrImageUrl} alt={`${wallet} QR Code`} width={180} height={180} />
+                  <img src={details.qrImageUrl} alt={`${wallet} QR Code`} width={180} height={180} />
                 </div>
               </div>
             </>
