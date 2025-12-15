@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useRef, ChangeEvent, useCallback } from 'react';
@@ -16,6 +17,7 @@ import { cn } from '@/lib/utils';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import { VideoPlayerWithFilters } from './VideoPlayerWithFilters';
 import { videoFiltersList, getFilterStyle, type VideoFilter } from '@/lib/videoFilters';
+import { mockUsers } from '@/data/mockUsers';
 
 
 interface UploadVideoDialogProps {
@@ -39,6 +41,13 @@ const RIGHT_TOOLBAR_ITEMS = [
   { id: 'effects_wand', icon: Wand2, label: 'Effects / المؤثرات' },
   { id: 'timer', icon: TimerIcon, label: 'Timer / مؤقت' },
 ];
+
+const liveRequirementTranslations = {
+  title: { en: "Requirement not met", ar: "لم يتم استيفاء المتطلبات" },
+  description: { en: "You need at least 1000 followers to go LIVE.", ar: "أنت بحاجة إلى 1000 متابع على الأقل لبدء بث مباشر." },
+};
+
+const currentLanguage: 'ar' | 'en' = 'ar';
 
 export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: UploadVideoDialogProps) {
   const { toast } = useToast();
@@ -83,8 +92,17 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
   }, [toast]);
 
   const handleLiveClick = useCallback(() => {
-    onGoLiveClick();
-  }, [onGoLiveClick]);
+    const currentUser = mockUsers.user1;
+    if (currentUser.followers && currentUser.followers >= 1000) {
+      onGoLiveClick();
+    } else {
+      toast({
+        variant: "destructive",
+        title: liveRequirementTranslations.title[currentLanguage],
+        description: liveRequirementTranslations.description[currentLanguage],
+      });
+    }
+  }, [onGoLiveClick, toast]);
 
   useEffect(() => {
     let stream: MediaStream | null = null;

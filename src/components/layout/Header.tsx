@@ -1,9 +1,12 @@
+
 "use client";
 
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Search, RadioTower } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useToast } from '@/hooks/use-toast';
+import { mockUsers } from '@/data/mockUsers';
 
 type HeaderProps = {
   onLiveClick?: () => void;
@@ -16,10 +19,28 @@ const headerTranslations = {
     following: { en: "Following", ar: "أتابعه" },
     forYou: { en: "For You", ar: "لك" },
     explore: { en: "Explore", ar: "استكشف" },
+    liveRequirementTitle: { en: "Requirement not met", ar: "لم يتم استيفاء المتطلبات" },
+    liveRequirementDesc: { en: "You need at least 1000 followers to go LIVE.", ar: "أنت بحاجة إلى 1000 متابع على الأقل لبدء بث مباشر." },
 };
 
 export function Header({ onLiveClick, onSearchClick }: HeaderProps) {
   const [activeTab, setActiveTab] = useState('forYou');
+  const { toast } = useToast();
+
+  const handleLiveButtonClick = () => {
+    const currentUser = mockUsers.user1;
+    if (currentUser.followers && currentUser.followers >= 1000) {
+      if (onLiveClick) {
+        onLiveClick();
+      }
+    } else {
+      toast({
+        variant: "destructive",
+        title: headerTranslations.liveRequirementTitle[currentLanguage],
+        description: headerTranslations.liveRequirementDesc[currentLanguage],
+      });
+    }
+  };
 
   return (
     <header className="absolute top-0 z-50 w-full">
@@ -27,7 +48,7 @@ export function Header({ onLiveClick, onSearchClick }: HeaderProps) {
         
         <div className="flex items-center justify-start flex-1">
             <Button
-                onClick={onLiveClick}
+                onClick={handleLiveButtonClick}
                 variant="ghost"
                 size="sm"
                 aria-label="View live broadcasts"
