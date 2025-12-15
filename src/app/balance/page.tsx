@@ -205,6 +205,14 @@ const BalancePage = () => {
   }, [usdToSpend, toast]);
 
   const handleConfirmPurchase = useCallback((paymentMethod: string) => {
+    // If the method is crypto, the specific crypto dialog will handle the final toast.
+    // For other methods, we show the success toast here.
+    if (paymentMethod.toLowerCase().includes('usdt')) {
+        setIsPaymentDialogOpen(false);
+        // The confirmation toast for crypto is handled in CryptoPaymentDialog after user action.
+        return;
+    }
+    
     const receivedAmount = calculateAppCurrencyToReceive(purchaseAmount);
     const transactionDescription = balanceTranslations.purchaseDescription[currentLanguage]
         .replace("{coinName}", appCurrencyInfo.name)
@@ -216,21 +224,25 @@ const BalancePage = () => {
       description: transactionDescription,
       amountAppCurrency: parseFloat(receivedAmount),
       amountUSD: -purchaseAmount,
-      status: 'successful',
+      status: paymentMethod === 'USDT (TRC20)' ? 'pending' : 'successful',
       type: 'purchase',
     };
     
     setUserTransactions(prev => [newTransaction, ...prev]);
-    setAppCurrencyInfo(prev => ({ ...prev, userHoldings: prev.userHoldings + parseFloat(receivedAmount) }));
-    toast({
-      title: balanceTranslations.buySuccessTitle[currentLanguage],
-      description: (balanceTranslations.buySuccessDescWithBonus[currentLanguage]
-        .replace("{amountAppCurrency}", receivedAmount)
-        .replace("{coinName}", appCurrencyInfo.name)
-        .replace("{amountUSD}", purchaseAmount.toFixed(2))
-        .replace("{paymentMethod}", paymentMethod)),
-      duration: 4000,
-    });
+
+    if (newTransaction.status === 'successful') {
+        setAppCurrencyInfo(prev => ({ ...prev, userHoldings: prev.userHoldings + parseFloat(receivedAmount) }));
+        toast({
+          title: balanceTranslations.buySuccessTitle[currentLanguage],
+          description: (balanceTranslations.buySuccessDescWithBonus[currentLanguage]
+            .replace("{amountAppCurrency}", receivedAmount)
+            .replace("{coinName}", appCurrencyInfo.name)
+            .replace("{amountUSD}", purchaseAmount.toFixed(2))
+            .replace("{paymentMethod}", paymentMethod)),
+          duration: 4000,
+        });
+    }
+    
     setUsdToSpend('');
     setIsPaymentDialogOpen(false);
   }, [toast, purchaseAmount, appCurrencyInfo]);
