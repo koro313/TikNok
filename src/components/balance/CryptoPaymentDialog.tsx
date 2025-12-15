@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useCallback, useMemo } from 'react';
@@ -15,7 +16,7 @@ import { Copy, Check, AlertTriangle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Input } from '../ui/input';
 
-export type CryptoCurrency = 'USDT (TRC20)' | 'Bitcoin';
+export type CryptoCurrency = 'USDT (TRC20)' | 'Bitcoin' | 'Ethereum';
 
 interface CryptoPaymentDialogProps {
   isOpen: boolean;
@@ -40,6 +41,14 @@ const cryptoDetails = {
         warnings: {
             ar: ["أرسل فقط Bitcoin (BTC) إلى هذا العنوان.", "تأكد من أنك تستخدم شبكة Bitcoin.", "إرسال أي عملة أخرى قد يؤدي إلى خسارة أموالك بشكل دائم."],
             en: ["Only send Bitcoin (BTC) to this address.", "Ensure you are using the Bitcoin network.", "Sending any other currency may result in a permanent loss of funds."]
+        }
+    },
+    'Ethereum': {
+        address: "0x95cf1043255ab0fe572cdb7d88bde506f1465a8d",
+        network: "Ethereum (ERC20)",
+        warnings: {
+            ar: ["أرسل فقط Ethereum (ETH) إلى هذا العنوان.", "تأكد من أنك تستخدم شبكة Ethereum (ERC20).", "إرسال أي عملة أخرى أو استخدام شبكة خاطئة قد يؤدي إلى خسارة أموالك بشكل دائم."],
+            en: ["Only send Ethereum (ETH) to this address.", "Ensure you are using the Ethereum (ERC20) network.", "Sending any other currency or using the wrong network may result in a permanent loss of funds."]
         }
     }
 };
@@ -148,3 +157,5 @@ export function CryptoPaymentDialog({ isOpen, onOpenChange, amountUSD, currency,
     </Dialog>
   );
 }
+
+    

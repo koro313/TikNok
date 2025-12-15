@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from 'react';
@@ -69,6 +70,7 @@ export function PaymentMethodDialog({ isOpen, onOpenChange, amountUSD, onConfirm
   const cryptoOptions: { name: CryptoCurrency; icon: React.ElementType }[] = [
     { name: 'USDT (TRC20)', icon: Bitcoin },
     { name: 'Bitcoin', icon: Bitcoin },
+    { name: 'Ethereum', icon: Bitcoin },
   ];
 
   return (
@@ -135,3 +137,5 @@ export function PaymentMethodDialog({ isOpen, onOpenChange, amountUSD, onConfirm
     </>
   );
 }
+
+    
