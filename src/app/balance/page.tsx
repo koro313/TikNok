@@ -447,7 +447,7 @@ const BalancePage = () => {
               {paymentMethods.map(method => (
                 <button
                   key={method.name}
-                  onClick={handleCustomAmountBuy}
+                  onClick={() => handleInitiatePurchase()}
                   disabled={method.enabled === false || !isCustomAmountValid}
                   className={cn(
                     "p-3 border rounded-lg hover:shadow-md transition-shadow text-left rtl:text-right",
