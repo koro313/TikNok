@@ -31,51 +31,51 @@ const walletDetails = {
         identifier: "009647814913209",
         qrData: "009647814913209",
         instructions: {
-            ar: ["افتح تطبيق Zain Cash.", "اختر 'دفع للتاجر' أو 'تحويل أموال'.", "امسح رمز الاستجابة السريعة أو أدخل الرقم يدويًا.", "تأكد من المبلغ وأكمل الدفع."],
-            en: ["Open your Zain Cash app.", "Select 'Pay Merchant' or 'Send Money'.", "Scan the QR code or enter the number manually.", "Confirm the amount and complete the payment."]
+            ar: ["امسح الرمز ضوئيًا باستخدام تطبيق Zain Cash.", "أو أدخل رقم الهاتف يدويًا.", "تأكد من إرسال المبلغ الصحيح لإتمام عملية الشراء."],
+            en: ["Scan the QR code with your Zain Cash app.", "Or enter the phone number manually.", "Ensure you send the correct amount to complete the purchase."]
         }
     },
     'Asia Hawala': {
-        identifier: "Service not configured",
-        qrData: null,
+        identifier: "009647700000000",
+        qrData: "009647700000000",
         instructions: {
-            ar: ["هذه الخدمة غير مكوّنة حاليًا."],
-            en: ["This service is not currently configured."]
+            ar: ["امسح الرمز ضوئيًا باستخدام تطبيق Asia Hawala.", "أو أدخل رقم الهاتف يدويًا.", "هذه الميزة هي للعرض التوضيحي فقط."],
+            en: ["Scan the QR code with your Asia Hawala app.", "Or enter the phone number manually.", "This feature is for demonstration purposes only."]
         }
     },
     'Swig Master': {
-        identifier: "Service not configured",
-        qrData: null,
+        identifier: "swig-master-demo",
+        qrData: "swig-master-demo-payment",
         instructions: {
-            ar: ["هذه الخدمة غير مكوّنة حاليًا."],
-            en: ["This service is not currently configured."]
+            ar: ["امسح الرمز ضوئيًا للدفع عبر Swig Master.", "هذه الميزة هي للعرض التوضيحي فقط."],
+            en: ["Scan the QR code to pay via Swig Master.", "This feature is for demonstration purposes only."]
         }
     }
 };
 
 const translations = {
     ar: {
-        title: "الدفع بواسطة {wallet}",
-        paymentId: "معرّف الدفع",
+        title: "الدفع عبر {wallet}",
+        paymentId: "معرف الدفع (رقم الهاتف)",
         scanQr: "أو امسح الرمز ضوئيًا",
-        instructions: "التعليمات",
-        copied: "تم نسخ المعرّف!",
+        warningTitle: "تعليمات هامة",
+        copied: "تم نسخ المعرف!",
         copy: "نسخ",
         confirmPayment: "لقد قمت بالتحويل",
-        paymentConfirmedTitle: "في انتظار التأكيد",
-        paymentConfirmedDesc: "سيتم إضافة الرصيد إلى حسابك بمجرد تأكيد التحويل. (هذا عرض تجريبي)",
+        paymentConfirmedTitle: "تم تأكيد الدفع (تجريبي)",
+        paymentConfirmedDesc: "شكرًا لك! سيتم إضافة الرصيد إلى حسابك قريبًا.",
         cancel: "إلغاء",
     },
     en: {
         title: "Pay with {wallet}",
-        paymentId: "Payment ID",
+        paymentId: "Payment ID (Phone Number)",
         scanQr: "Or scan the QR code",
-        instructions: "Instructions",
+        warningTitle: "Important Instructions",
         copied: "ID Copied!",
         copy: "Copy",
         confirmPayment: "I Have Transferred",
-        paymentConfirmedTitle: "Awaiting Confirmation",
-        paymentConfirmedDesc: "Your balance will be credited once the transaction is confirmed. (This is a demo).",
+        paymentConfirmedTitle: "Payment Confirmed (Demo)",
+        paymentConfirmedDesc: "Thank you! Your balance will be credited shortly.",
         cancel: "Cancel",
     }
 };
@@ -88,17 +88,15 @@ export function MobileWalletPaymentDialog({ isOpen, onOpenChange, amountUSD, wal
   const [hasCopied, setHasCopied] = useState(false);
   
   const details = useMemo(() => walletDetails[wallet], [wallet]);
-  const qrCodeUrl = details.qrData ? `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(details.qrData)}&ecc=H&margin=10` : null;
 
-  const isConfigured = details.qrData !== null;
+  const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(details.qrData)}&ecc=H&margin=10`;
 
   const handleCopy = useCallback(() => {
-    if (!isConfigured) return;
     navigator.clipboard.writeText(details.identifier);
     setHasCopied(true);
     toast({ title: t.copied, duration: 2000 });
     setTimeout(() => setHasCopied(false), 2500);
-  }, [toast, details.identifier, isConfigured]);
+  }, [toast, details.identifier]);
 
   const handleConfirm = () => {
     onConfirm(wallet);
@@ -116,17 +114,17 @@ export function MobileWalletPaymentDialog({ isOpen, onOpenChange, amountUSD, wal
         <DialogHeader>
           <DialogTitle className="text-primary">{t.title.replace('{wallet}', wallet)}</DialogTitle>
           <DialogDescription>
-            {isConfigured ? `Please transfer exactly ${amountUSD.toFixed(2)} USD to the following account.` : details.instructions[currentLanguage][0]}
+            {`Please send exactly ${amountUSD.toFixed(2)} USD to the payment ID below.`}
           </DialogDescription>
         </DialogHeader>
 
         <div className="py-4 space-y-4">
-          {isConfigured && qrCodeUrl && (
-            <>
+           {wallet === 'Zain Cash' && (
+             <>
               <div>
-                <label htmlFor="wallet-id" className="text-xs font-semibold text-muted-foreground">{t.paymentId}</label>
+                <label htmlFor="payment-id" className="text-xs font-semibold text-muted-foreground">{t.paymentId}</label>
                 <div className="flex items-center gap-2 mt-1">
-                    <Input id="wallet-id" readOnly value={details.identifier} className="bg-background text-sm truncate" />
+                    <Input id="payment-id" readOnly value={details.identifier} className="bg-background text-sm truncate" />
                     <Button variant="outline" size="icon" onClick={handleCopy}>
                         {hasCopied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
                     </Button>
@@ -140,14 +138,14 @@ export function MobileWalletPaymentDialog({ isOpen, onOpenChange, amountUSD, wal
                 </div>
               </div>
             </>
-          )}
-          
+           )}
+
           <div className="p-3 border-l-4 border-primary bg-primary/10 rounded-r-lg text-primary-foreground">
             <div className="flex items-start gap-3">
               <AlertTriangle className="h-5 w-5 flex-shrink-0 mt-0.5 text-primary"/>
               <div>
-                <h4 className="font-semibold">{t.instructions}</h4>
-                <ul className="text-xs list-decimal pl-4 mt-1 space-y-1">
+                <h4 className="font-semibold">{t.warningTitle}</h4>
+                <ul className="text-xs list-disc pl-4 mt-1 space-y-1">
                   {details.instructions[currentLanguage].map((instruction, i) => <li key={i}>{instruction}</li>)}
                 </ul>
               </div>
@@ -157,7 +155,7 @@ export function MobileWalletPaymentDialog({ isOpen, onOpenChange, amountUSD, wal
 
         <DialogFooter className="grid grid-cols-2 gap-2">
             <Button variant="ghost" onClick={() => onOpenChange(false)}>{t.cancel}</Button>
-            <Button onClick={handleConfirm} disabled={!isConfigured}>{t.confirmPayment}</Button>
+            <Button onClick={handleConfirm}>{t.confirmPayment}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
