@@ -58,7 +58,7 @@ const translations = {
 const currentLanguage = 'ar';
 const t = translations[currentLanguage];
 
-const USDT_WALLET_ADDRESS = "THHZyDwR3MWwRLJ6ULN9xtnP1jXaMJYwj5";
+const USDT_WALLET_ADDRESS = "TSoR9QuEUDbiRLep44aLNRewy7SBugcKR1";
 
 export function CryptoPaymentDialog({ isOpen, onOpenChange, amountUSD, onConfirm }: CryptoPaymentDialogProps) {
   const { toast } = useToast();
