@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from 'react';
@@ -8,6 +7,7 @@ import { CreditCard, Landmark, Bitcoin, Smartphone, UserSquare, X, ArrowLeft } f
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { SwigMasterIcon } from '../ui/swig-master-icon';
 import { CryptoPaymentDialog, type CryptoCurrency } from './CryptoPaymentDialog';
+import { MobileWalletPaymentDialog, type MobileWallet } from './MobileWalletPaymentDialog';
 
 interface PaymentMethodDialogProps {
   isOpen: boolean;
@@ -27,12 +27,17 @@ interface PaymentMethodDialogProps {
   };
 }
 
-type DialogView = 'main' | 'crypto';
+type DialogView = 'main' | 'crypto' | 'mobile';
 
 export function PaymentMethodDialog({ isOpen, onOpenChange, amountUSD, onConfirm, translations }: PaymentMethodDialogProps) {
   const [view, setView] = useState<DialogView>('main');
+  
   const [isCryptoDialogOpen, setIsCryptoDialogOpen] = useState(false);
   const [selectedCrypto, setSelectedCrypto] = useState<CryptoCurrency | null>(null);
+
+  const [isMobileWalletDialogOpen, setIsMobileWalletDialogOpen] = useState(false);
+  const [selectedMobileWallet, setSelectedMobileWallet] = useState<MobileWallet | null>(null);
+
 
   const handleOpenChange = (open: boolean) => {
     if (!open) {
@@ -59,9 +64,27 @@ export function PaymentMethodDialog({ isOpen, onOpenChange, amountUSD, onConfirm
     setView('main');
   };
 
+  const handleMobileWalletSelect = (wallet: MobileWallet) => {
+    setSelectedMobileWallet(wallet);
+    setIsMobileWalletDialogOpen(true);
+    onOpenChange(false); // Close main dialog
+  };
+
+  const handleMobileWalletDialogClose = (open: boolean) => {
+    if (!open) {
+      setSelectedMobileWallet(null);
+    }
+    setIsMobileWalletDialogOpen(open);
+  };
+
+  const handleMobileWalletConfirm = (wallet: MobileWallet) => {
+    onConfirm(wallet);
+    setView('main');
+  };
+
   const paymentOptions = [
     { name: translations.bankCards, icon: CreditCard, details: "Visa, Mastercard", iconColor: "text-blue-500", enabled: true, action: () => onConfirm(translations.bankCards) },
-    { name: translations.mobileWallets, icon: Smartphone, details: "Zain Cash, Asia Hawala, Swig Master", customIcon: SwigMasterIcon, iconColor: "text-green-500", enabled: true, action: () => onConfirm(translations.mobileWallets) },
+    { name: translations.mobileWallets, icon: Smartphone, details: "Zain Cash, Asia Hawala, Swig Master", customIcon: SwigMasterIcon, iconColor: "text-green-500", enabled: true, action: () => setView('mobile') },
     { name: translations.crypto, icon: Bitcoin, details: "Bitcoin, Ethereum, USDT", iconColor: "text-orange-500", enabled: true, action: () => setView('crypto') },
     { name: translations.bankTransfer, icon: Landmark, details: translations.comingSoon, iconColor: "text-purple-500", enabled: false, action: () => {} },
     { name: translations.exclusiveAgents, icon: UserSquare, details: translations.comingSoon, iconColor: "text-cyan-500", enabled: false, action: () => {} },
@@ -73,19 +96,41 @@ export function PaymentMethodDialog({ isOpen, onOpenChange, amountUSD, onConfirm
     { name: 'Ethereum', icon: Bitcoin },
   ];
 
+  const mobileWalletOptions: { name: MobileWallet, icon: React.ElementType, customIcon?: React.ElementType }[] = [
+      { name: 'Zain Cash', icon: Smartphone },
+      { name: 'Asia Hawala', icon: Smartphone },
+      { name: 'Swig Master', icon: Smartphone, customIcon: SwigMasterIcon },
+  ];
+
+  const CurrentTitle = () => {
+    switch (view) {
+        case 'crypto': return translations.crypto;
+        case 'mobile': return translations.mobileWallets;
+        default: return translations.title;
+    }
+  }
+
+  const CurrentDescription = () => {
+     switch (view) {
+        case 'crypto': return "Select a cryptocurrency";
+        case 'mobile': return "Select a mobile wallet";
+        default: return translations.description.replace('{amount}', amountUSD.toFixed(2));
+    }
+  }
+
   return (
     <>
       <Dialog open={isOpen} onOpenChange={handleOpenChange}>
         <DialogContent className="sm:max-w-md bg-background text-foreground">
           <DialogHeader>
-             {view === 'crypto' && (
+             {view !== 'main' && (
               <Button variant="ghost" size="icon" className="absolute top-3 left-3 h-7 w-7" onClick={() => setView('main')}>
                 <ArrowLeft className="h-5 w-5" />
               </Button>
             )}
-            <DialogTitle className="text-xl font-headline text-primary text-center">{view === 'main' ? translations.title : translations.crypto}</DialogTitle>
+            <DialogTitle className="text-xl font-headline text-primary text-center">{CurrentTitle()}</DialogTitle>
             <DialogDescription className="text-center">
-              {view === 'main' ? translations.description.replace('{amount}', amountUSD.toFixed(2)) : "Select a cryptocurrency"}
+              <CurrentDescription />
             </DialogDescription>
           </DialogHeader>
           
@@ -98,7 +143,7 @@ export function PaymentMethodDialog({ isOpen, onOpenChange, amountUSD, onConfirm
                     <div className="flex-1">
                       <p className="font-semibold text-card-foreground">{option.name}</p>
                       <div className="text-xs text-muted-foreground flex items-center gap-x-2 flex-wrap">
-                        {option.details.split(', ').map((detail, i) => (<span key={i} className="flex items-center gap-1">{detail === 'Swig Master' && <SwigMasterIcon className="h-3 w-3" />}{detail}</span>))}
+                        {option.details.split(', ').map((detail, i) => (<span key={i} className="flex items-center gap-1">{detail === 'Swig Master' && <option.customIcon className="h-3 w-3" />}{detail}</span>))}
                       </div>
                     </div>
                     {option.enabled && (<div className="flex-shrink-0"><span className="text-sm font-semibold text-primary">{translations.payNow} &rarr;</span></div>)}
@@ -111,6 +156,19 @@ export function PaymentMethodDialog({ isOpen, onOpenChange, amountUSD, onConfirm
                     {cryptoOptions.map((option) => (
                         <button key={option.name} onClick={() => handleCryptoSelect(option.name)} className="w-full text-left p-4 flex items-center gap-4 rounded-lg border bg-card hover:bg-muted/50 transition-all">
                             <div className="flex-shrink-0"><option.icon className="h-6 w-6 text-orange-500" /></div>
+                            <div className="flex-1"><p className="font-semibold text-card-foreground">{option.name}</p></div>
+                            <div className="flex-shrink-0"><span className="text-sm font-semibold text-primary">{translations.payNow} &rarr;</span></div>
+                        </button>
+                    ))}
+                </div>
+            )}
+            {view === 'mobile' && (
+                <div className="space-y-3">
+                    {mobileWalletOptions.map((option) => (
+                        <button key={option.name} onClick={() => handleMobileWalletSelect(option.name)} className="w-full text-left p-4 flex items-center gap-4 rounded-lg border bg-card hover:bg-muted/50 transition-all">
+                            <div className="flex-shrink-0">
+                                {option.customIcon ? <option.customIcon className="h-6 w-6 text-green-500" /> : <option.icon className="h-6 w-6 text-green-500" />}
+                            </div>
                             <div className="flex-1"><p className="font-semibold text-card-foreground">{option.name}</p></div>
                             <div className="flex-shrink-0"><span className="text-sm font-semibold text-primary">{translations.payNow} &rarr;</span></div>
                         </button>
@@ -134,8 +192,15 @@ export function PaymentMethodDialog({ isOpen, onOpenChange, amountUSD, onConfirm
           onConfirm={handleCryptoConfirm}
         />
       )}
+       {selectedMobileWallet && (
+        <MobileWalletPaymentDialog
+          isOpen={isMobileWalletDialogOpen}
+          onOpenChange={handleMobileWalletDialogClose}
+          amountUSD={amountUSD}
+          wallet={selectedMobileWallet}
+          onConfirm={handleMobileWalletConfirm}
+        />
+      )}
     </>
   );
 }
-
-    
