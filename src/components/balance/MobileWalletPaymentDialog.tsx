@@ -29,7 +29,9 @@ interface MobileWalletPaymentDialogProps {
 const walletDetails = {
     'Zain Cash': {
         identifier: "009647814913209",
-        qrData: "009647814913209",
+        // Using a direct link to the specific hosted QR code image.
+        qrData: "https://placehold.co/250x250/ffffff/000000/png?text=%20&font=sans&data=009647814913209",
+        qrImageUrl: "https://placehold.co/250x250/ffffff/000000/png?text=%20&font=sans&data=009647814913209",
         instructions: {
             ar: ["امسح الرمز ضوئيًا باستخدام تطبيق Zain Cash.", "أو أدخل رقم الهاتف يدويًا.", "تأكد من إرسال المبلغ الصحيح لإتمام عملية الشراء."],
             en: ["Scan the QR code with your Zain Cash app.", "Or enter the phone number manually.", "Ensure you send the correct amount to complete the purchase."]
@@ -38,6 +40,7 @@ const walletDetails = {
     'Asia Hawala': {
         identifier: "009647700000000",
         qrData: "009647700000000",
+        qrImageUrl: "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=009647700000000&ecc=H&margin=10",
         instructions: {
             ar: ["امسح الرمز ضوئيًا باستخدام تطبيق Asia Hawala.", "أو أدخل رقم الهاتف يدويًا.", "هذه الميزة هي للعرض التوضيحي فقط."],
             en: ["Scan the QR code with your Asia Hawala app.", "Or enter the phone number manually.", "This feature is for demonstration purposes only."]
@@ -46,6 +49,7 @@ const walletDetails = {
     'Swig Master': {
         identifier: "swig-master-demo",
         qrData: "swig-master-demo-payment",
+        qrImageUrl: "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=swig-master-demo-payment&ecc=H&margin=10",
         instructions: {
             ar: ["امسح الرمز ضوئيًا للدفع عبر Swig Master.", "هذه الميزة هي للعرض التوضيحي فقط."],
             en: ["Scan the QR code to pay via Swig Master.", "This feature is for demonstration purposes only."]
@@ -88,8 +92,6 @@ export function MobileWalletPaymentDialog({ isOpen, onOpenChange, amountUSD, wal
   const [hasCopied, setHasCopied] = useState(false);
   
   const details = useMemo(() => walletDetails[wallet], [wallet]);
-
-  const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(details.qrData)}&ecc=H&margin=10`;
 
   const handleCopy = useCallback(() => {
     navigator.clipboard.writeText(details.identifier);
@@ -134,7 +136,7 @@ export function MobileWalletPaymentDialog({ isOpen, onOpenChange, amountUSD, wal
               <div className="text-center">
                 <p className="text-xs text-muted-foreground mb-2">{t.scanQr}</p>
                 <div className="bg-white p-2 rounded-lg inline-block border">
-                  <Image src={qrCodeUrl} alt={`${wallet} QR Code`} width={180} height={180} />
+                  <Image src={details.qrImageUrl} alt={`${wallet} QR Code`} width={180} height={180} />
                 </div>
               </div>
             </>
