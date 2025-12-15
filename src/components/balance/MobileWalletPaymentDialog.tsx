@@ -26,13 +26,10 @@ interface MobileWalletPaymentDialogProps {
   onConfirm: (wallet: MobileWallet) => void;
 }
 
-// The user-provided QR code image as a Base64 Data URI.
-const zainCashQrDataUri = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAACWAQMAAAAGz+OhAAAABlBMVEX///8AAABVwtN+AAABWUlEQVRIie2WsY6DMAxFc5M1T/AEnqDkGQaPMHAGm3IKm5wB5ggyN4B5AprmCRo8wdI0T8itS/xJkMQ4sU8xSeZJ/j/xP0OTkLQ2eBSS9Tj/l1SoEMfO0vQ4v7a4Jkssy/T0OV8X7JclKZL08TlfFmz3yRKl8vjcrws2W2VJUkjf+Zws2F4LUpQof+dws2A7bEmhQvY7h4sF22BLChWw3T1cLPgGWZKhQvY6h4sFv0CWFCpgezs4WLADLFmhQvY7h4sF3yBbkqFC9juHiwU/wJYUKmB7OzhYsAMsWqFC9juHiwXfIFuyqUL2O4eLBT/AlhQKYO9neLegG2RpAgK2OseLBb8AlmSoED2drDjeDbAkyZKEAra7h4sFv0CWJCpgezu4cbybYAmSVChgeyNYGv9kYEkSleR3bH9e68/fTf7a8b9X6H9bY/9f/Av4G8N/Pkb4Ec/wH1s3wzQx3gAAAABJRU5ErkJggg==";
-
 const walletDetails = {
     'Zain Cash': {
-        identifier: "+9647833133333",
-        qrData: zainCashQrDataUri, // Using the static Base64 image
+        identifier: "009647814913209",
+        qrData: "009647814913209",
         instructions: {
             ar: ["افتح تطبيق Zain Cash.", "اختر 'دفع للتاجر' أو 'تحويل أموال'.", "امسح رمز الاستجابة السريعة أو أدخل الرقم يدويًا.", "تأكد من المبلغ وأكمل الدفع."],
             en: ["Open your Zain Cash app.", "Select 'Pay Merchant' or 'Send Money'.", "Scan the QR code or enter the number manually.", "Confirm the amount and complete the payment."]
@@ -40,7 +37,7 @@ const walletDetails = {
     },
     'Asia Hawala': {
         identifier: "Service not configured",
-        qrData: "NOT_CONFIGURED",
+        qrData: null,
         instructions: {
             ar: ["هذه الخدمة غير مكوّنة حاليًا."],
             en: ["This service is not currently configured."]
@@ -48,7 +45,7 @@ const walletDetails = {
     },
     'Swig Master': {
         identifier: "Service not configured",
-        qrData: "NOT_CONFIGURED",
+        qrData: null,
         instructions: {
             ar: ["هذه الخدمة غير مكوّنة حاليًا."],
             en: ["This service is not currently configured."]
@@ -91,8 +88,9 @@ export function MobileWalletPaymentDialog({ isOpen, onOpenChange, amountUSD, wal
   const [hasCopied, setHasCopied] = useState(false);
   
   const details = useMemo(() => walletDetails[wallet], [wallet]);
+  const qrCodeUrl = details.qrData ? `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(details.qrData)}&ecc=H&margin=10` : null;
 
-  const isConfigured = details.qrData !== "NOT_CONFIGURED";
+  const isConfigured = details.qrData !== null;
 
   const handleCopy = useCallback(() => {
     if (!isConfigured) return;
@@ -118,12 +116,12 @@ export function MobileWalletPaymentDialog({ isOpen, onOpenChange, amountUSD, wal
         <DialogHeader>
           <DialogTitle className="text-primary">{t.title.replace('{wallet}', wallet)}</DialogTitle>
           <DialogDescription>
-            {`Please transfer exactly ${amountUSD.toFixed(2)} USD to the following account.`}
+            {isConfigured ? `Please transfer exactly ${amountUSD.toFixed(2)} USD to the following account.` : details.instructions[currentLanguage][0]}
           </DialogDescription>
         </DialogHeader>
 
         <div className="py-4 space-y-4">
-          {isConfigured ? (
+          {isConfigured && qrCodeUrl && (
             <>
               <div>
                 <label htmlFor="wallet-id" className="text-xs font-semibold text-muted-foreground">{t.paymentId}</label>
@@ -138,11 +136,11 @@ export function MobileWalletPaymentDialog({ isOpen, onOpenChange, amountUSD, wal
               <div className="text-center">
                 <p className="text-xs text-muted-foreground mb-2">{t.scanQr}</p>
                 <div className="bg-white p-2 rounded-lg inline-block border">
-                  <Image src={details.qrData} alt={`${wallet} QR Code`} width={180} height={180} />
+                  <Image src={qrCodeUrl} alt={`${wallet} QR Code`} width={180} height={180} />
                 </div>
               </div>
             </>
-          ) : null}
+          )}
           
           <div className="p-3 border-l-4 border-primary bg-primary/10 rounded-r-lg text-primary-foreground">
             <div className="flex items-start gap-3">
