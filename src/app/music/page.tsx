@@ -19,7 +19,7 @@ const currentLanguage: 'ar' | 'en' = 'ar';
 const t = {
   ar: {
     pageTitle: "مكتبة الأصوات والموسيقى",
-    searchPlaceholder: "ابحث عن لطميات، أغاني، أو رواديد...",
+    searchPlaceholder: "ابحث عن قرآن، لطميات، أغاني، أو رواديد...",
     categories: "اكتشف حسب الفئة",
     trending: "الأصوات الرائجة",
     topTracks: "أفضل المقاطع لك",
@@ -35,7 +35,7 @@ const t = {
   },
   en: {
     pageTitle: "Sounds & Music Library",
-    searchPlaceholder: "Search for Latmiyat, Songs, or Artists...",
+    searchPlaceholder: "Search for Quran, Latmiyat, Songs, or Artists...",
     categories: "Discover by Category",
     trending: "Trending Sounds",
     topTracks: "Top Tracks For You",
