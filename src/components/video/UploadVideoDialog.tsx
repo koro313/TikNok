@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useRef, ChangeEvent, useCallback } from 'react';
@@ -10,7 +11,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Loader2, X, Music2, SwitchCamera, SlidersHorizontal, Wand2, Sparkles, Timer as TimerIcon, ImageIcon, UploadCloud, CameraOff, Sparkle } from 'lucide-react';
+import { Loader2, X, Music2, SwitchCamera, SlidersHorizontal, Wand2, Sparkles, Timer as TimerIcon, ImageIcon, UploadCloud, RadioTower, Sparkle } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 import { cn } from '@/lib/utils';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';

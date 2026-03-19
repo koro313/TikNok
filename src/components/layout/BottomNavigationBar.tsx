@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -54,6 +55,7 @@ export function BottomNavigationBar({ onUploadClick }: BottomNavigationBarProps)
                     aria-label="Upload Video"
                 >
                     <Plus className="h-5 w-5" />
+                    <span className="sr-only">لقد توقفت هاذهي الواجه بالكامل وفيها اخطاء يرجا اصلاحها لان</span>
                 </button>
 
                 {rightNavItems.map(item => {
