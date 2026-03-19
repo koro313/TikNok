@@ -18,17 +18,14 @@ export default function Home() {
   const [isLiveViewerOpen, setLiveViewerOpen] = useState(false);
   const [isAuthOnboardingOpen, setAuthOnboardingOpen] = useState(false);
 
-  // Show onboarding on first load
+  // Show onboarding ONLY for new users who haven't registered
   useEffect(() => {
-    const hasSeenOnboarding = localStorage.getItem('hasSeenOnboarding');
-    if (!hasSeenOnboarding) {
+    const isRegistered = localStorage.getItem('isRegistered');
+    if (!isRegistered) {
       // Small delay for better UX
       const timer = setTimeout(() => {
         setAuthOnboardingOpen(true);
-        // We set this only after successful registration in a real app, 
-        // but for the prototype we can show it once per session or persistent.
-        localStorage.setItem('hasSeenOnboarding', 'true');
-      }, 1000);
+      }, 1500);
       return () => clearTimeout(timer);
     }
   }, []);
@@ -76,7 +73,7 @@ export default function Home() {
         onOpenChange={setSearchDialogOpen}
       />
       
-      {/* Registration Onboarding */}
+      {/* Registration Onboarding for new users */}
       <AuthOnboardingDialog 
         isOpen={isAuthOnboardingOpen} 
         onOpenChange={setAuthOnboardingOpen} 

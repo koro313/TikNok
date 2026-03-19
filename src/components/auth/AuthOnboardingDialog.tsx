@@ -99,9 +99,15 @@ export function AuthOnboardingDialog({ isOpen, onOpenChange }: { isOpen: boolean
     }, 1500);
   };
 
+  const handleFinalSuccess = () => {
+    // Save registration state to localStorage so it doesn't show again
+    localStorage.setItem('isRegistered', 'true');
+    onOpenChange(false);
+  };
+
   const handleClose = () => {
     if (step === 'success') {
-      onOpenChange(false);
+      handleFinalSuccess();
     } else {
       toast({
         title: "يرجى إكمال التسجيل",
@@ -221,7 +227,7 @@ export function AuthOnboardingDialog({ isOpen, onOpenChange }: { isOpen: boolean
                 </div>
               </div>
               <h3 className="text-xl font-bold">{t.successTitle}</h3>
-              <Button onClick={() => onOpenChange(false)} className="w-full h-12 text-lg font-bold">
+              <Button onClick={handleFinalSuccess} className="w-full h-12 text-lg font-bold">
                 {t.startExploring}
               </Button>
             </div>
