@@ -23,6 +23,11 @@ const audioPool = [
   'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3',
 ];
 
+// Helper to generate a stable pseudo-random number based on index to avoid hydration errors
+const getStableCount = (index: number, max: number, offset: number = 0) => {
+  return Math.floor(((index + 1) * 1234567) % max) + offset;
+};
+
 const generateLatmiyat = (count: number): MusicTrack[] => {
   const artists = ['باسم الكربلائي', 'عمار الكناني', 'قحطان البديري', 'مرتضى حرب', 'مسلم الوائلي', 'محمد الحجيرات', 'مهدي رسولي'];
   const titles = [
@@ -32,12 +37,12 @@ const generateLatmiyat = (count: number): MusicTrack[] => {
   
   return Array.from({ length: count }).map((_, i) => ({
     id: `lat-${i}`,
-    title: `${titles[i % titles.length]} ${i > titles.length ? Math.floor(i/titles.length) : ''}`,
+    title: `${titles[i % titles.length]} ${i >= titles.length ? Math.floor(i/titles.length) : ''}`,
     artist: artists[i % artists.length],
     category: 'latmiyat',
     coverUrl: `https://images.unsplash.com/photo-1514525253361-bee8a18744ad?w=300&h=300&fit=crop&sig=${i}`,
     duration: '0:30',
-    plays: Math.floor(Math.random() * 1000000) + 50000,
+    plays: getStableCount(i, 1000000, 50000),
     audioUrl: audioPool[i % audioPool.length],
   }));
 };
@@ -53,7 +58,7 @@ const generateIraqi = (count: number): MusicTrack[] => {
     category: 'iraqi',
     coverUrl: `https://images.unsplash.com/photo-1493225255756-d9584f8606e9?w=300&h=300&fit=crop&sig=${i+100}`,
     duration: '0:15',
-    plays: Math.floor(Math.random() * 5000000),
+    plays: getStableCount(i, 5000000),
     audioUrl: audioPool[(i + 2) % audioPool.length],
   }));
 };
@@ -69,7 +74,7 @@ const generateGlobal = (count: number): MusicTrack[] => {
     category: 'pop',
     coverUrl: `https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&h=300&fit=crop&sig=${i+200}`,
     duration: '0:20',
-    plays: Math.floor(Math.random() * 100000000),
+    plays: getStableCount(i, 100000000),
     audioUrl: audioPool[(i + 4) % audioPool.length],
   }));
 };
