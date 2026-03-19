@@ -18,26 +18,26 @@ const currentLanguage: 'ar' | 'en' = 'ar';
 
 const t = {
   ar: {
-    pageTitle: "مكتبة الموسيقى الضخمة",
-    searchPlaceholder: "ابحث في مئات الآلاف من الأغاني والأصوات...",
+    pageTitle: "مكتبة الأصوات والموسيقى",
+    searchPlaceholder: "ابحث عن لطميات، أغاني، أو رواديد...",
     categories: "اكتشف حسب الفئة",
-    trending: "الموسيقى الرائجة عالمياً",
-    topTracks: "أفضل المقاطع المختارة لك",
+    trending: "الأصوات الرائجة",
+    topTracks: "أفضل المقاطع لك",
     useSound: "استخدام",
     discoverMore: "اكتشف المزيد",
     favorites: "المفضلة",
     featured: "مميز",
     addedToFav: "تمت الإضافة للمفضلة",
     usingSound: "جاري تحميل الصوت للاستخدام...",
-    allMusic: "كل الموسيقى",
+    allMusic: "كل المكتبة",
     playing: "جاري التشغيل...",
     paused: "تم الإيقاف المؤقت",
   },
   en: {
-    pageTitle: "Huge Music Library",
-    searchPlaceholder: "Search hundreds of thousands of songs...",
+    pageTitle: "Sounds & Music Library",
+    searchPlaceholder: "Search for Latmiyat, Songs, or Artists...",
     categories: "Discover by Category",
-    trending: "Global Trending Music",
+    trending: "Trending Sounds",
     topTracks: "Top Tracks For You",
     useSound: "Use",
     discoverMore: "Discover More",
@@ -101,14 +101,14 @@ export default function MusicLibraryPage() {
       }
     } else {
       audioRef.current.pause();
-      audioRef.current.src = track.audioUrl; // Use the unique URL for each track
+      audioRef.current.src = track.audioUrl;
       audioRef.current.play().catch(console.error);
       setPlayingTrackId(trackId);
       setIsPlaying(true);
       
       toast({
         title: translations.playing,
-        description: track.title,
+        description: `${track.artist} - ${track.title}`,
         duration: 2000,
       });
     }
@@ -130,7 +130,6 @@ export default function MusicLibraryPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground" dir={currentLanguage === 'ar' ? 'rtl' : 'ltr'}>
-      {/* Sticky Header */}
       <header className="sticky top-0 z-40 w-full border-b border-border/40 bg-background/95 backdrop-blur-md">
         <div className="container flex h-16 items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-3">
@@ -140,18 +139,17 @@ export default function MusicLibraryPage() {
               </Button>
             </Link>
             <h1 className="text-xl font-bold flex items-center gap-2">
-              <Globe2 className="h-6 w-6 text-primary animate-pulse" />
+              <Disc3 className="h-6 w-6 text-primary animate-spin-slow" />
               {translations.pageTitle}
             </h1>
           </div>
           {playingTrackId && (
             <div className="flex items-center gap-2 text-primary animate-pulse">
               <Volume2 className="h-4 w-4" />
-              <span className="text-[10px] font-bold">On Air</span>
+              <span className="text-[10px] font-bold uppercase">On Air</span>
             </div>
           )}
         </div>
-        {/* Search Bar */}
         <div className="px-4 pb-4">
           <div className="relative max-w-2xl mx-auto">
             <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -166,7 +164,6 @@ export default function MusicLibraryPage() {
       </header>
 
       <main className="flex-1 container mx-auto py-6 px-4 space-y-8">
-        {/* Categories Horizontal Scroll */}
         <section>
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-bold flex items-center gap-2">
@@ -193,7 +190,6 @@ export default function MusicLibraryPage() {
           </ScrollArea>
         </section>
 
-        {/* Featured / Trending Section */}
         {!searchTerm && activeCategory === 'all' && (
           <section className="space-y-4">
             <h2 className="text-lg font-bold flex items-center gap-2">
@@ -206,7 +202,7 @@ export default function MusicLibraryPage() {
                   key={track.id} 
                   className={cn(
                     "bg-card/50 border-border/40 overflow-hidden hover:bg-muted/30 transition-colors group cursor-pointer",
-                    playingTrackId === track.id && "border-primary bg-primary/5"
+                    playingTrackId === track.id && "border-primary bg-primary/5 shadow-inner shadow-primary/20"
                   )}
                   onClick={() => togglePlay(track.id)}
                 >
@@ -245,14 +241,13 @@ export default function MusicLibraryPage() {
           </section>
         )}
 
-        {/* Main Music List */}
         <section className="space-y-4 pb-20">
           <h2 className="text-lg font-bold flex items-center gap-2">
-            <Disc3 className="h-5 w-5 text-primary animate-spin-slow" />
+            <Music2 className="h-5 w-5 text-primary" />
             {translations.topTracks}
           </h2>
           <div className="grid grid-cols-1 gap-2">
-            {filteredTracks.map((track) => (
+            {filteredTracks.slice(0, 100).map((track) => (
               <div 
                 key={track.id} 
                 className={cn(
@@ -307,7 +302,7 @@ export default function MusicLibraryPage() {
             {filteredTracks.length === 0 && (
               <div className="text-center py-20 text-muted-foreground">
                 <Music2 className="h-12 w-12 mx-auto mb-4 opacity-20" />
-                <p>لم يتم العثور على موسيقى تطابق بحثك في الملايين من مساراتنا</p>
+                <p>لم يتم العثور على نتائج تطابق بحثك في آلاف المسارات المتاحة.</p>
               </div>
             )}
           </div>
