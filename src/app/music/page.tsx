@@ -4,13 +4,12 @@
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Search, Music2, Play, Plus, Star, TrendingUp, Filter, Disc3, Headphones, Heart } from 'lucide-react';
+import { ArrowLeft, Search, Music2, Play, Plus, Star, TrendingUp, Filter, Disc3, Headphones, Heart, Globe2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { musicCategories, mockTracks } from '@/data/mockMusic';
 import { formatCount } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
@@ -19,30 +18,32 @@ const currentLanguage: 'ar' | 'en' = 'ar';
 
 const t = {
   ar: {
-    pageTitle: "مكتبة الموسيقى",
-    searchPlaceholder: "ابحث عن أغاني، فنانين، أو ألبومات...",
-    categories: "التصنيفات",
-    trending: "الموسيقى الرائجة",
-    topTracks: "أفضل المقاطع",
-    useSound: "استخدام الصوت",
+    pageTitle: "مكتبة الموسيقى الضخمة",
+    searchPlaceholder: "ابحث في مئات الآلاف من الأغاني والأصوات...",
+    categories: "اكتشف حسب الفئة",
+    trending: "الموسيقى الرائجة عالمياً",
+    topTracks: "أفضل المقاطع المختارة لك",
+    useSound: "استخدام",
     discoverMore: "اكتشف المزيد",
     favorites: "المفضلة",
     featured: "مميز",
     addedToFav: "تمت الإضافة للمفضلة",
     usingSound: "جاري تحميل الصوت للاستخدام...",
+    allMusic: "كل الموسيقى",
   },
   en: {
-    pageTitle: "Music Library",
-    searchPlaceholder: "Search for songs, artists, or albums...",
-    categories: "Categories",
-    trending: "Trending Music",
-    topTracks: "Top Tracks",
-    useSound: "Use Sound",
+    pageTitle: "Huge Music Library",
+    searchPlaceholder: "Search hundreds of thousands of songs...",
+    categories: "Discover by Category",
+    trending: "Global Trending Music",
+    topTracks: "Top Tracks For You",
+    useSound: "Use",
     discoverMore: "Discover More",
     favorites: "Favorites",
     featured: "Featured",
     addedToFav: "Added to favorites",
     usingSound: "Loading sound for use...",
+    allMusic: "All Music",
   }
 };
 
@@ -88,7 +89,7 @@ export default function MusicLibraryPage() {
               </Button>
             </Link>
             <h1 className="text-xl font-bold flex items-center gap-2">
-              <Headphones className="h-6 w-6 text-primary" />
+              <Globe2 className="h-6 w-6 text-primary animate-pulse" />
               {translations.pageTitle}
             </h1>
           </div>
@@ -126,7 +127,7 @@ export default function MusicLibraryPage() {
                   className="rounded-full gap-2 px-4 h-9"
                   onClick={() => setActiveCategory(cat.id)}
                 >
-                  <span>{cat.emoji}</span>
+                  <span className="text-base">{cat.emoji}</span>
                   {cat.name[currentLanguage]}
                 </Button>
               ))}
@@ -142,26 +143,23 @@ export default function MusicLibraryPage() {
               <TrendingUp className="h-5 w-5 text-accent" />
               {translations.trending}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {mockTracks.slice(0, 2).map((track) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {mockTracks.slice(0, 6).map((track) => (
                 <Card key={track.id} className="bg-card/50 border-border/40 overflow-hidden hover:bg-muted/30 transition-colors group">
-                  <CardContent className="p-0 flex items-center h-24">
+                  <CardContent className="p-0 flex items-center h-20">
                     <div className="relative h-full aspect-square flex-shrink-0">
                       <Image src={track.coverUrl} alt={track.title} fill className="object-cover" />
                       <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                        <Play className="h-8 w-8 text-white fill-current" />
+                        <Play className="h-6 w-6 text-white fill-current" />
                       </div>
                     </div>
-                    <div className="flex-1 px-4 flex justify-between items-center">
-                      <div>
-                        <p className="font-bold text-primary truncate max-w-[150px]">{track.title}</p>
-                        <p className="text-xs text-muted-foreground truncate">{track.artist}</p>
-                        <div className="flex items-center gap-2 mt-1">
-                          <Badge variant="secondary" className="text-[10px] h-4">{formatCount(track.plays)} plays</Badge>
-                        </div>
+                    <div className="flex-1 px-3 flex justify-between items-center min-w-0">
+                      <div className="min-w-0 flex-1">
+                        <p className="font-bold text-sm truncate text-primary">{track.title}</p>
+                        <p className="text-[10px] text-muted-foreground truncate">{track.artist}</p>
                       </div>
-                      <Button size="sm" className="rounded-full bg-accent text-accent-foreground hover:bg-accent/90" onClick={() => handleUseSound(track.title)}>
-                        <Plus className="h-4 w-4 ml-1" /> {translations.useSound}
+                      <Button size="sm" variant="outline" className="rounded-full h-7 px-3 text-[10px] border-primary text-primary hover:bg-primary/10" onClick={() => handleUseSound(track.title)}>
+                        {translations.useSound}
                       </Button>
                     </div>
                   </CardContent>
@@ -177,27 +175,30 @@ export default function MusicLibraryPage() {
             <Disc3 className="h-5 w-5 text-primary animate-spin-slow" />
             {translations.topTracks}
           </h2>
-          <div className="space-y-2">
+          <div className="grid grid-cols-1 gap-2">
             {filteredTracks.map((track) => (
-              <div key={track.id} className="flex items-center justify-between p-3 rounded-xl hover:bg-muted/50 transition-colors group border border-transparent hover:border-border/50">
-                <div className="flex items-center gap-4 flex-1 min-w-0">
-                  <div className="relative h-14 w-14 rounded-lg overflow-hidden flex-shrink-0">
+              <div key={track.id} className="flex items-center justify-between p-2 rounded-xl hover:bg-muted/50 transition-colors group border border-transparent hover:border-border/50">
+                <div className="flex items-center gap-3 flex-1 min-w-0">
+                  <div className="relative h-12 w-12 rounded-lg overflow-hidden flex-shrink-0">
                     <Image src={track.coverUrl} alt={track.title} fill className="object-cover" />
                     <button className="absolute inset-0 bg-black/20 flex items-center justify-center">
-                      <Play className="h-6 w-6 text-white fill-current" />
+                      <Play className="h-5 w-5 text-white fill-current" />
                     </button>
                   </div>
                   <div className="flex-1 min-w-0 text-right rtl:text-right">
-                    <p className="font-bold text-sm truncate">{track.title}</p>
-                    <p className="text-xs text-muted-foreground truncate">{track.artist}</p>
-                    <p className="text-[10px] text-primary/70 mt-0.5">{track.duration}</p>
+                    <p className="font-bold text-xs truncate">{track.title}</p>
+                    <p className="text-[10px] text-muted-foreground truncate">{track.artist}</p>
+                    <div className="flex items-center gap-2 mt-0.5">
+                      <span className="text-[9px] text-primary/70">{track.duration}</span>
+                      <span className="text-[9px] text-muted-foreground">• {formatCount(track.plays)} plays</span>
+                    </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full text-muted-foreground hover:text-red-500" onClick={() => handleToggleFavorite(track.title)}>
-                    <Heart className="h-5 w-5" />
+                <div className="flex items-center gap-1">
+                  <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full text-muted-foreground hover:text-red-500" onClick={() => handleToggleFavorite(track.title)}>
+                    <Heart className="h-4 w-4" />
                   </Button>
-                  <Button variant="outline" size="sm" className="rounded-full h-8 px-3 text-xs border-primary text-primary hover:bg-primary/10" onClick={() => handleUseSound(track.title)}>
+                  <Button variant="ghost" size="sm" className="rounded-full h-7 px-3 text-[10px] bg-primary/10 text-primary hover:bg-primary/20" onClick={() => handleUseSound(track.title)}>
                     {translations.useSound}
                   </Button>
                 </div>
@@ -206,7 +207,7 @@ export default function MusicLibraryPage() {
             {filteredTracks.length === 0 && (
               <div className="text-center py-20 text-muted-foreground">
                 <Music2 className="h-12 w-12 mx-auto mb-4 opacity-20" />
-                <p>لم يتم العثور على موسيقى تطابق بحثك</p>
+                <p>لم يتم العثور على موسيقى تطابق بحثك في الملايين من مساراتنا</p>
               </div>
             )}
           </div>
