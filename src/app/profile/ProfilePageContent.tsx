@@ -73,7 +73,7 @@ const profileTranslations = {
   balance: { en: "Balance", ar: "الرصيد" },
   creatorTools: { en: "Creator Tools", ar: "أدوات المبدعين" },
   myQrCode: { en: "My QR Code", ar: "رمز QR الخاص بي" },
-  myMusic: { en: "My Music", ar: "موسيقاي" },
+  myMusic: { en: "Music Library", ar: "مكتبة الموسيقى" },
   comingSoonDescription: { en: "This feature is under development.", ar: "هذه الميزة قيد التطوير." },
   accountSettings: { en: "Account", ar: "الحساب" },
   privacySettings: { en: "Privacy", ar: "الخصوصيه" },
@@ -386,9 +386,11 @@ export function ProfilePageContent({ username }: { username: string }) {
                                 <LayoutDashboard className="mr-2 h-4 w-4" />
                                 <span>{profileTranslations.creatorTools[currentLanguage]}</span>
                                 </DropdownMenuItem>
-                                <DropdownMenuItem data-feature-key="myMusic" onClick={handleSettingsItemClick}>
-                                <Music2 className="mr-2 h-4 w-4" />
-                                <span>{profileTranslations.myMusic[currentLanguage]}</span>
+                                <DropdownMenuItem asChild data-is-link="true">
+                                <Link href="/music">
+                                    <Music2 className="mr-2 h-4 w-4" />
+                                    <span>{profileTranslations.myMusic[currentLanguage]}</span>
+                                </Link>
                                 </DropdownMenuItem>
                             </div>
                             </ScrollArea>
@@ -541,5 +543,3 @@ export function ProfilePageContent({ username }: { username: string }) {
     </div>
   );
 }
-
-    

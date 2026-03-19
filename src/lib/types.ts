@@ -147,3 +147,19 @@ export type LiveStream = {
   tags: string[];
   guestRequests?: User[]; // For users requesting to join
 };
+
+export type MusicTrack = {
+  id: string;
+  title: string;
+  artist: string;
+  category: string;
+  coverUrl: string;
+  duration: string;
+  plays: number;
+};
+
+export type MusicCategory = {
+  id: string;
+  name: { en: string; ar: string };
+  emoji: string;
+};
