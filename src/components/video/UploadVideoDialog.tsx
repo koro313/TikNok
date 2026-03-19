@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useRef, ChangeEvent, useCallback } from 'react';
@@ -11,7 +10,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Loader2, X, Music2, SwitchCamera, SlidersHorizontal, Wand2, Sparkles, Timer as TimerIcon, ImageIcon, UploadCloud, CameraOff } from 'lucide-react';
+import { Loader2, X, Music2, SwitchCamera, SlidersHorizontal, Wand2, Sparkles, Timer as TimerIcon, ImageIcon, UploadCloud, CameraOff, Sparkle } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 import { cn } from '@/lib/utils';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
@@ -110,7 +109,7 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
     if (isOpen) {
       const getCameraPermission = async () => {
         try {
-          stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
           setVideoSrc(stream);
           setHasCameraPermission(true);
 
@@ -128,8 +127,6 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
     }
   
     return () => {
-      // This cleanup function is crucial.
-      // It stops the camera stream when the dialog is closed.
       if (videoSrc) {
         videoSrc.getTracks().forEach(track => track.stop());
       }
@@ -162,18 +159,14 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
   const handleUploadClick = useCallback(() => fileInputRef.current?.click(), []);
   const handleAddSoundClick = useCallback(() => handlePlaceholderClick('Add Sound'), [handlePlaceholderClick]);
 
-  const handleFilterClick = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
-    const filter = event.currentTarget.dataset.filter as VideoFilter | undefined;
-    const label = event.currentTarget.title;
-    if (filter) {
-        setCurrentVideoFilter(filter);
-        if (filter !== 'none') {
-          toast({
-            title: `${label} filter applied`,
-            description: "This is a visual placeholder for a real AI filter.",
-            duration: 2000
-          })
-        }
+  const handleFilterClick = useCallback((filter: VideoFilter, label: string) => {
+    setCurrentVideoFilter(filter);
+    if (filter !== 'none') {
+      toast({
+        title: `${label} applied`,
+        description: "Enhancing your appearance...",
+        duration: 1500
+      })
     }
   }, [toast]);
 
@@ -185,28 +178,12 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
         <DialogHeader className="sr-only">
           <DialogTitle>Create and Upload Video</DialogTitle>
           <DialogDescription>
-            Record a new video, upload an existing file, or start a live broadcast from this screen.
+            Record a new video, apply beauty filters, and share your content.
           </DialogDescription>
         </DialogHeader>
         <div className="relative w-full h-full">
           <VideoPlayerWithFilters src={videoSrc} filter={currentVideoFilter} className="absolute inset-0 w-full h-full object-cover" />
           
-          {hasCameraPermission === null && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/80 z-50">
-              <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
-              <p className="text-white">Requesting camera access...</p>
-            </div>
-          )}
-          {hasCameraPermission === false && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-destructive/90 p-4 z-50 text-destructive-foreground">
-              <CameraOff className="h-16 w-16 mb-4" />
-              <h3 className="text-xl font-semibold">Camera Access Denied</h3>
-              <p className="text-center text-sm mt-1">
-                Please allow camera access.
-              </p>
-            </div>
-          )}
-
           <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center z-30">
             <Button 
               variant="ghost" 
@@ -247,7 +224,7 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
             </div>
           )}
           
-          <div className="absolute bottom-0 left-0 right-0 z-30 pb-3 pt-2 px-4 space-y-3 bg-gradient-to-t from-black/80 via-black/40 to-transparent">
+          <div className="absolute bottom-0 left-0 right-0 z-30 pb-3 pt-2 px-4 space-y-3 bg-gradient-to-t from-black/90 via-black/40 to-transparent">
             
             {hasCameraPermission && (
               <>
@@ -255,44 +232,50 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
                     <Button 
                         variant={activeFilterCategory === 'Beauty' ? 'secondary' : 'ghost'} 
                         size="sm" 
-                        className="rounded-full text-xs h-7 px-3 bg-black/40 text-white backdrop-blur-sm"
+                        className={cn("rounded-full text-xs h-7 px-4 border border-white/20 transition-all", activeFilterCategory === 'Beauty' ? "bg-primary text-white" : "bg-black/40 text-white/70")}
                         onClick={() => setActiveFilterCategory('Beauty')}
                     >
-                        Beauty
+                        <Sparkle className="mr-1.5 h-3 w-3" /> Beauty
                     </Button>
                     <Button 
                         variant={activeFilterCategory === 'Creative' ? 'secondary' : 'ghost'} 
                         size="sm"
-                        className="rounded-full text-xs h-7 px-3 bg-black/40 text-white backdrop-blur-sm"
+                        className={cn("rounded-full text-xs h-7 px-4 border border-white/20 transition-all", activeFilterCategory === 'Creative' ? "bg-accent text-accent-foreground" : "bg-black/40 text-white/70")}
                         onClick={() => setActiveFilterCategory('Creative')}
                     >
                         Creative
                     </Button>
                 </div>
                 <ScrollArea className="w-full whitespace-nowrap -mx-1 px-1">
-                  <div className="flex space-x-2 pb-2">
+                  <div className="flex space-x-3 pb-3">
                     {filteredFilters.map((f) => (
                       <div key={f.value} className="flex flex-col items-center gap-1.5 shrink-0">
                         <button
-                          data-filter={f.value}
-                          onClick={handleFilterClick}
+                          onClick={() => handleFilterClick(f.value, f.label)}
                           className={cn(
-                            "w-12 h-12 rounded-full flex items-center justify-center text-xs text-white focus:outline-none transition-all duration-200 overflow-hidden",
-                            "bg-black/20 backdrop-blur-sm hover:bg-black/40 border-2 border-transparent shadow-md",
-                            currentVideoFilter === f.value && "border-primary"
+                            "w-14 h-14 rounded-full flex items-center justify-center text-xs text-white focus:outline-none transition-all duration-200 overflow-hidden",
+                            "bg-black/20 backdrop-blur-sm hover:bg-black/40 border-2 shadow-md",
+                            currentVideoFilter === f.value ? "border-primary scale-110" : "border-white/20"
                           )}
                           title={f.label}
                         >
-                          <Image src={f.imageUrl} alt={`Preview for ${f.label} filter`} width={48} height={48} className="w-full h-full object-cover" style={getFilterStyle(f.value)} />
+                          <div className="relative w-full h-full">
+                            <Image src={f.imageUrl} alt={f.label} fill className="object-cover" style={getFilterStyle(f.value)} />
+                            {currentVideoFilter === f.value && (
+                                <div className="absolute inset-0 bg-primary/20 flex items-center justify-center">
+                                    <Sparkles className="h-5 w-5 text-white animate-pulse" />
+                                </div>
+                            )}
+                          </div>
                         </button>
                          <span className={cn(
-                           "text-[10px] sm:text-xs font-medium transition-colors",
+                           "text-[10px] font-bold transition-colors",
                            currentVideoFilter === f.value ? "text-primary" : "text-white/80"
-                          )}>{f.label}</span>
+                            )}>{f.label}</span>
                       </div>
                     ))}
                   </div>
-                  <ScrollBar orientation="horizontal" className="h-1.5 [&>div]:bg-white/40"/>
+                  <ScrollBar orientation="horizontal" className="h-1 [&>div]:bg-white/30"/>
                 </ScrollArea>
 
                 <ScrollArea className="w-full whitespace-nowrap -mx-2 px-2">
@@ -355,11 +338,11 @@ export function UploadVideoDialog({ isOpen, onOpenChange, onGoLiveClick }: Uploa
                 </div>
 
                 <div className="flex justify-center items-center space-x-12 text-base font-bold">
-                    <button onClick={() => setActiveBottomTab('post')} className={cn("transition-colors", activeBottomTab === 'post' ? 'text-white' : 'text-white/60')}>
+                    <button onClick={() => setActiveBottomTab('post')} className={cn("transition-colors", activeBottomTab === 'post' ? 'text-white underline underline-offset-8' : 'text-white/60')}>
                         منشور
                     </button>
-                    <button onClick={handleLiveClick} className={cn("transition-colors text-white/60 hover:text-white")}>
-                        LIVE
+                    <button onClick={handleLiveClick} className={cn("transition-colors text-white/60 hover:text-white flex items-center gap-1.5")}>
+                        <RadioTower size={16} /> LIVE
                     </button>
                 </div>
               </>

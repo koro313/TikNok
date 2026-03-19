@@ -10,7 +10,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Loader2, RadioTower, CameraOff, Users, Heart, SwitchCamera, ShieldCheck, ShieldAlert, CircleOff, X as XIcon, Sparkles, Hand, Timer as TimerIcon, ImageIcon, UploadCloud } from 'lucide-react';
+import { Loader2, RadioTower, CameraOff, Users, Heart, SwitchCamera, ShieldCheck, ShieldAlert, CircleOff, X as XIcon, Sparkles, Hand, Timer as TimerIcon, ImageIcon, UploadCloud, Sparkle } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 import { cn } from '@/lib/utils';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
@@ -45,14 +45,14 @@ export function LiveBroadcastDialog({ isOpen, onOpenChange }: LiveBroadcastDialo
     setIsStartingStream(true);
     toast({
       title: "Going Live! (Placeholder)",
-      description: `Broadcast started with ${currentVideoFilter} filter and noise cancellation ${isNoiseCancellationEnabled ? 'ON' : 'OFF'}.`,
+      description: `Broadcast started with ${currentVideoFilter} filter. Stay bright!`,
       duration: 5000,
     });
     setTimeout(() => {
       setIsStartingStream(false);
       handleOpenChangeInternal(false);
     }, 2000);
-  }, [toast, currentVideoFilter, isNoiseCancellationEnabled, handleOpenChangeInternal]);
+  }, [toast, currentVideoFilter, handleOpenChangeInternal]);
 
   useEffect(() => {
     let stream: MediaStream | null = null;
@@ -60,7 +60,7 @@ export function LiveBroadcastDialog({ isOpen, onOpenChange }: LiveBroadcastDialo
     if (isOpen) {
       const getCameraPermission = async () => {
         try {
-          stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
           setHasCameraPermission(true);
           if (videoRef.current) {
             videoRef.current.srcObject = stream;
@@ -89,7 +89,6 @@ export function LiveBroadcastDialog({ isOpen, onOpenChange }: LiveBroadcastDialo
     }
 
     return () => {
-      // Cleanup function
       if (viewerInterval) {
         clearInterval(viewerInterval);
       }
@@ -99,7 +98,6 @@ export function LiveBroadcastDialog({ isOpen, onOpenChange }: LiveBroadcastDialo
       if (videoRef.current) {
         videoRef.current.srcObject = null;
       }
-      // Reset state on close
       setHasCameraPermission(null);
       setCurrentVideoFilter('none');
       setIsNoiseCancellationEnabled(false);
@@ -112,19 +110,15 @@ export function LiveBroadcastDialog({ isOpen, onOpenChange }: LiveBroadcastDialo
   const handleGuestRequests = useCallback(() => setIsGuestPanelOpen(true), []);
   const handleNoiseCancellationToggle = useCallback(() => setIsNoiseCancellationEnabled(p => !p), []);
   
-  const handleFilterClick = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
-      const filter = event.currentTarget.dataset.filter as VideoFilter | undefined;
-      const label = event.currentTarget.title;
-      if (filter) {
-          setCurrentVideoFilter(filter);
-          if (filter !== 'none') {
-            toast({
-              title: `${label} filter applied`,
-              description: "This is a visual placeholder for a real AI filter.",
-              duration: 2000
-            })
-          }
-      }
+  const handleFilterClick = useCallback((filter: VideoFilter, label: string) => {
+    setCurrentVideoFilter(filter);
+    if (filter !== 'none') {
+      toast({
+        title: `${label} applied`,
+        description: "Appearance optimized for LIVE.",
+        duration: 1500
+      })
+    }
   }, [toast]);
   
   const filteredFilters = videoFiltersList.filter(f => f.category === activeFilterCategory);
@@ -138,11 +132,10 @@ export function LiveBroadcastDialog({ isOpen, onOpenChange }: LiveBroadcastDialo
           <DialogHeader className="sr-only">
             <DialogTitle>Start Live Broadcast</DialogTitle>
             <DialogDescription>
-              Configure your live stream settings, apply filters, and start broadcasting to your followers.
+              Configure your live stream settings, apply beauty filters, and start broadcasting.
             </DialogDescription>
           </DialogHeader>
           <div className="relative w-full h-full">
-            {/* Camera Preview (Background) */}
             <video
               ref={videoRef}
               className="absolute inset-0 w-full h-full object-cover"
@@ -160,7 +153,6 @@ export function LiveBroadcastDialog({ isOpen, onOpenChange }: LiveBroadcastDialo
               <XIcon className="h-5 w-5 text-white" />
             </button>
 
-            {/* Permission States Overlay */}
             {hasCameraPermission === null && (
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/70 z-20">
                 <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
@@ -177,12 +169,10 @@ export function LiveBroadcastDialog({ isOpen, onOpenChange }: LiveBroadcastDialo
               </div>
             )}
 
-            {/* Header Info (Top-Left) */}
             <div className="absolute top-3 left-3 z-20 bg-black/40 backdrop-blur-sm px-3 py-1.5 rounded-lg">
               <h2 className="text-md font-semibold text-white drop-shadow-md">Go Live</h2>
             </div>
 
-            {/* Viewer/Like Counts (Top-Right) */}
             {hasCameraPermission && (
               <div className="absolute top-3 right-14 z-20 flex items-center space-x-2">
                 <div className="flex items-center space-x-1 bg-black/40 backdrop-blur-sm px-2 py-1 rounded-full text-xs">
@@ -194,7 +184,6 @@ export function LiveBroadcastDialog({ isOpen, onOpenChange }: LiveBroadcastDialo
               </div>
             )}
 
-            {/* Left Action Bar */}
             {hasCameraPermission && (
               <div className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 flex flex-col space-y-4">
                 <Button variant="ghost" size="icon" className="text-white bg-black/40 backdrop-blur-sm rounded-full h-10 w-10 sm:h-11 sm:w-11 hover:bg-black/60 focus-visible:ring-1 focus-visible:ring-white" onClick={handleFlipCamera}>
@@ -214,58 +203,61 @@ export function LiveBroadcastDialog({ isOpen, onOpenChange }: LiveBroadcastDialo
               </div>
             )}
 
-            {/* Bottom Controls Area (Filters + Action Buttons) */}
-            <div className="absolute bottom-0 left-0 right-0 z-20 p-3 sm:p-4 space-y-3 bg-gradient-to-t from-black/70 via-black/30 to-transparent">
-              {/* Filter Tray */}
+            <div className="absolute bottom-0 left-0 right-0 z-20 p-3 sm:p-4 space-y-3 bg-gradient-to-t from-black/90 via-black/30 to-transparent">
               {hasCameraPermission && (
                 <>
                   <div className="flex justify-center items-center gap-4 mb-2">
                       <Button 
                           variant={activeFilterCategory === 'Beauty' ? 'secondary' : 'ghost'} 
                           size="sm" 
-                          className="rounded-full text-xs h-7 px-3 bg-black/40 text-white backdrop-blur-sm"
+                          className={cn("rounded-full text-xs h-7 px-4 border border-white/20 transition-all", activeFilterCategory === 'Beauty' ? "bg-primary text-white" : "bg-black/40 text-white/70")}
                           onClick={() => setActiveFilterCategory('Beauty')}
                       >
-                          Beauty
+                          <Sparkle className="mr-1.5 h-3 w-3" /> Beauty
                       </Button>
                       <Button 
                           variant={activeFilterCategory === 'Creative' ? 'secondary' : 'ghost'} 
                           size="sm"
-                          className="rounded-full text-xs h-7 px-3 bg-black/40 text-white backdrop-blur-sm"
+                          className={cn("rounded-full text-xs h-7 px-4 border border-white/20 transition-all", activeFilterCategory === 'Creative' ? "bg-accent text-accent-foreground" : "bg-black/40 text-white/70")}
                           onClick={() => setActiveFilterCategory('Creative')}
                       >
                           Creative
                       </Button>
                   </div>
                   <ScrollArea className="w-full whitespace-nowrap -mx-1 px-1">
-                    <div className="flex space-x-2 pb-2">
+                    <div className="flex space-x-3 pb-3">
                       {filteredFilters.map((f) => (
                         <div key={f.value} className="flex flex-col items-center gap-1.5 shrink-0">
                           <button
-                            data-filter={f.value}
-                            onClick={handleFilterClick}
+                            onClick={() => handleFilterClick(f.value, f.label)}
                             className={cn(
-                              "w-12 h-12 rounded-full flex items-center justify-center text-xs text-white focus:outline-none transition-all duration-200 overflow-hidden",
-                              "bg-black/20 backdrop-blur-sm hover:bg-black/40 border-2 border-transparent shadow-md",
-                              currentVideoFilter === f.value && "border-primary"
+                              "w-14 h-14 rounded-full flex items-center justify-center text-xs text-white focus:outline-none transition-all duration-200 overflow-hidden",
+                              "bg-black/20 backdrop-blur-sm hover:bg-black/40 border-2 shadow-md",
+                              currentVideoFilter === f.value ? "border-primary scale-110" : "border-white/20"
                             )}
                             title={f.label}
                           >
-                            <Image src={f.imageUrl} alt={`Preview for ${f.label} filter`} width={48} height={48} className="w-full h-full object-cover" style={getFilterStyle(f.value)} />
+                            <div className="relative w-full h-full">
+                                <Image src={f.imageUrl} alt={f.label} fill className="object-cover" style={getFilterStyle(f.value)} />
+                                {currentVideoFilter === f.value && (
+                                    <div className="absolute inset-0 bg-primary/20 flex items-center justify-center">
+                                        <Sparkles className="h-5 w-5 text-white animate-pulse" />
+                                    </div>
+                                )}
+                            </div>
                           </button>
                            <span className={cn(
-                             "text-[10px] sm:text-xs font-medium transition-colors",
+                             "text-[10px] font-bold transition-colors",
                              currentVideoFilter === f.value ? "text-primary" : "text-white/80"
                             )}>{f.label}</span>
                         </div>
                       ))}
                     </div>
-                    <ScrollBar orientation="horizontal" className="h-1.5 [&>div]:bg-white/40"/>
+                    <ScrollBar orientation="horizontal" className="h-1 [&>div]:bg-white/30"/>
                   </ScrollArea>
                 </>
               )}
 
-              {/* Action Buttons (Start/Cancel) */}
               <div className="flex gap-3 pt-1">
                 <Button variant="outline" className="flex-1 bg-black/50 backdrop-blur-sm border-white/40 text-white hover:bg-white/20 hover:text-white h-11 sm:h-12 text-sm sm:text-base" onClick={() => handleOpenChangeInternal(false)} disabled={isStartingStream}>
                   Cancel
@@ -273,7 +265,7 @@ export function LiveBroadcastDialog({ isOpen, onOpenChange }: LiveBroadcastDialo
                 <Button
                   onClick={handleStartLive}
                   disabled={!hasCameraPermission || isStartingStream}
-                  className="flex-1 bg-red-600 hover:bg-red-700 text-white h-11 sm:h-12 text-sm sm:text-base"
+                  className="flex-1 bg-red-600 hover:bg-red-700 text-white h-11 sm:h-12 text-sm sm:text-base font-bold shadow-[0_0_15px_rgba(220,38,38,0.5)]"
                 >
                   {isStartingStream ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <RadioTower className="mr-2 h-4 w-4" />}
                   Go Live
