@@ -17,6 +17,7 @@ export default function Home() {
   const [isSearchDialogOpen, setSearchDialogOpen] = useState(false);
   const [isLiveViewerOpen, setLiveViewerOpen] = useState(false);
   const [isAuthOnboardingOpen, setAuthOnboardingOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState('forYou');
 
   // Show onboarding ONLY for new users who haven't registered
   useEffect(() => {
@@ -47,11 +48,20 @@ export default function Home() {
     setSearchDialogOpen(true);
   }, []);
 
+  const handleTabChange = useCallback((tab: string) => {
+    setActiveTab(tab);
+  }, []);
+
   return (
     <div className="h-dvh w-full bg-black flex flex-col">
-      <Header onLiveClick={handleLiveClick} onSearchClick={handleSearchClick} />
+      <Header 
+        onLiveClick={handleLiveClick} 
+        onSearchClick={handleSearchClick} 
+        activeTab={activeTab}
+        onTabChange={handleTabChange}
+      />
       <main className="flex-1 w-full h-full overflow-hidden">
-        <VideoCardWrapper />
+        <VideoCardWrapper activeTab={activeTab} />
       </main>
       <BottomNavigationBar onUploadClick={handleUploadClick} />
       

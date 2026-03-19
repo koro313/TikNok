@@ -9,10 +9,13 @@ export type Video = {
   likes: number;
   comments: number; // Total count of comments
   shares?: number; // Total count of shares
+  views?: number; // Total views
   isLiked?: boolean;
   commentsData?: Comment[]; // Detailed comments
   createdAt?: string;
   musicTitle?: string;
+  isTrending?: boolean; // New: Flag for trending content
+  engagementScore?: number; // New: Calculated score for algorithm
 };
 
 export type User = {

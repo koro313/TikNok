@@ -6,7 +6,7 @@ import type { Video, LiveGift, Comment } from '@/lib/types';
 import { Button, type ButtonProps } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
-import { MessageCircleMore, Play, Pause, Heart as HeartIcon, Copy, Twitter, Facebook, MessageSquare as WhatsappIcon, Plus, Smile, AtSign, Settings, Wallet, LayoutDashboard, QrCode, Music2, Bookmark, Share2, Disc3, Check, RadioTower, Gift, Youtube, Send as TelegramIcon, X, ChevronsDown } from 'lucide-react';
+import { MessageCircleMore, Play, Pause, Heart as HeartIcon, Copy, Twitter, Facebook, MessageSquare as WhatsappIcon, Plus, Smile, AtSign, Settings, Wallet, LayoutDashboard, QrCode, Music2, Bookmark, Share2, Disc3, Check, RadioTower, Gift, Youtube, Send as TelegramIcon, X, ChevronsDown, Flame, TrendingUp } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { cn, formatCount } from '@/lib/utils';
 import { useToast } from "@/hooks/use-toast";
@@ -95,6 +95,7 @@ const videoCardTranslations = {
   soundPage: { en: 'Sound Page (Demo)', ar: 'صفحة الصوت (تجريبي)' },
   soundPageDesc: { en: 'This would navigate to the sound details page.', ar: 'سيؤدي هذا إلى الانتقال إلى صفحة تفاصيل الصوت.' },
   copyLinkBtn: { en: 'Copy Link', ar: 'نسخ الرابط' },
+  trendingNow: { en: 'Trending Now', ar: 'ترند الآن' },
 };
 
 interface ActionButtonProps extends ButtonProps {
@@ -125,7 +126,7 @@ const ActionButton = React.memo(React.forwardRef<HTMLButtonElement, ActionButton
 ));
 ActionButton.displayName = 'ActionButton';
 
-export function VideoCard({ video, onSendGift, userHCoins }: VideoCardProps) {
+export function VideoCard({ video, onSendGift, userHCoins }: ActionButtonProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [showPlayPauseButton, setShowPlayPauseButton] = useState(false);
@@ -445,6 +446,16 @@ export function VideoCard({ video, onSendGift, userHCoins }: VideoCardProps) {
           </video>
 
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent pointer-events-none" />
+
+          {/* Trending Overlay */}
+          {video.isTrending && (
+            <div className="absolute top-20 left-4 z-20 animate-in fade-in slide-in-from-left duration-700">
+              <div className="bg-accent/90 backdrop-blur-sm text-accent-foreground px-3 py-1 rounded-full flex items-center gap-1.5 shadow-lg">
+                <Flame className="h-4 w-4 fill-current animate-pulse" />
+                <span className="text-xs font-bold uppercase tracking-wider">{translationsForPopover.trendingNow}</span>
+              </div>
+            </div>
+          )}
 
           {showPlayPauseButton && (
             <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">

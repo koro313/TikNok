@@ -3,7 +3,7 @@
 
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Search, RadioTower } from 'lucide-react';
+import { Search, RadioTower, Flame } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import { mockUsers } from '@/data/mockUsers';
@@ -11,6 +11,8 @@ import { mockUsers } from '@/data/mockUsers';
 type HeaderProps = {
   onLiveClick?: () => void;
   onSearchClick?: () => void;
+  activeTab?: string;
+  onTabChange?: (tab: string) => void;
 };
 
 const currentLanguage: 'ar' | 'en' = 'ar';
@@ -19,13 +21,23 @@ const headerTranslations = {
     following: { en: "Following", ar: "أتابعه" },
     forYou: { en: "For You", ar: "لك" },
     explore: { en: "Explore", ar: "استكشف" },
+    trending: { en: "Trending", ar: "ترند" },
     liveRequirementTitle: { en: "Requirement not met", ar: "لم يتم استيفاء المتطلبات" },
     liveRequirementDesc: { en: "You need at least 1000 followers to go LIVE.", ar: "أنت بحاجة إلى 1000 متابع على الأقل لبدء بث مباشر." },
 };
 
-export function Header({ onLiveClick, onSearchClick }: HeaderProps) {
-  const [activeTab, setActiveTab] = useState('forYou');
+export function Header({ onLiveClick, onSearchClick, activeTab: externalActiveTab, onTabChange }: HeaderProps) {
+  const [internalActiveTab, setInternalActiveTab] = useState('forYou');
+  const activeTab = externalActiveTab || internalActiveTab;
   const { toast } = useToast();
+
+  const handleTabClick = (tab: string) => {
+    if (onTabChange) {
+      onTabChange(tab);
+    } else {
+      setInternalActiveTab(tab);
+    }
+  };
 
   const handleLiveButtonClick = () => {
     const currentUser = mockUsers.user1;
@@ -59,23 +71,24 @@ export function Header({ onLiveClick, onSearchClick }: HeaderProps) {
             </Button>
         </div>
 
-        <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-6 text-base font-bold">
+        <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-4 sm:gap-6 text-sm sm:text-base font-bold">
             <button 
-              onClick={() => setActiveTab('explore')} 
-              className={cn("transition-colors", activeTab === 'explore' ? 'text-white' : 'text-white/70')}
+              onClick={() => handleTabClick('trending')} 
+              className={cn("transition-all flex items-center gap-1", activeTab === 'trending' ? 'text-accent scale-110' : 'text-white/70 hover:text-white')}
             >
-              {headerTranslations.explore[currentLanguage]}
+              {activeTab === 'trending' && <Flame className="h-4 w-4 fill-current animate-pulse" />}
+              {headerTranslations.trending[currentLanguage]}
             </button>
             <button 
-              onClick={() => setActiveTab('following')} 
-              className={cn("transition-colors", activeTab === 'following' ? 'text-white' : 'text-white/70')}
+              onClick={() => handleTabClick('following')} 
+              className={cn("transition-colors", activeTab === 'following' ? 'text-white' : 'text-white/70 hover:text-white')}
             >
               {headerTranslations.following[currentLanguage]}
             </button>
             <div className="relative">
               <button 
-                onClick={() => setActiveTab('forYou')} 
-                className={cn("transition-colors", activeTab === 'forYou' ? 'text-white' : 'text-white/70')}
+                onClick={() => handleTabClick('forYou')} 
+                className={cn("transition-colors", activeTab === 'forYou' ? 'text-white' : 'text-white/70 hover:text-white')}
               >
                 {headerTranslations.forYou[currentLanguage]}
               </button>
