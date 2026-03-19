@@ -4,12 +4,11 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Search, Music2, Play, Pause, Plus, Star, TrendingUp, Filter, Disc3, Headphones, Heart, Globe2, Volume2 } from 'lucide-react';
+import { ArrowLeft, Search, Music2, Play, Pause, Heart, Globe2, Volume2, Filter, Disc3, TrendingUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { musicCategories, mockTracks } from '@/data/mockMusic';
 import { formatCount } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
@@ -54,9 +53,6 @@ const t = {
 
 const translations = t[currentLanguage];
 
-// Using a reliable sample MP3 for demonstration
-const SAMPLE_AUDIO_URL = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3";
-
 export default function MusicLibraryPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
@@ -92,6 +88,9 @@ export default function MusicLibraryPage() {
   const togglePlay = (trackId: string) => {
     if (!audioRef.current) return;
 
+    const track = mockTracks.find(t => t.id === trackId);
+    if (!track) return;
+
     if (playingTrackId === trackId) {
       if (isPlaying) {
         audioRef.current.pause();
@@ -101,19 +100,17 @@ export default function MusicLibraryPage() {
         setIsPlaying(true);
       }
     } else {
-      audioRef.current.src = SAMPLE_AUDIO_URL; // In real app, use track.audioUrl
+      audioRef.current.pause();
+      audioRef.current.src = track.audioUrl; // Use the unique URL for each track
       audioRef.current.play().catch(console.error);
       setPlayingTrackId(trackId);
       setIsPlaying(true);
       
-      const track = mockTracks.find(t => t.id === trackId);
-      if (track) {
-        toast({
-          title: translations.playing,
-          description: track.title,
-          duration: 2000,
-        });
-      }
+      toast({
+        title: translations.playing,
+        description: track.title,
+        duration: 2000,
+      });
     }
   };
 

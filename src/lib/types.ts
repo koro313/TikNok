@@ -156,6 +156,7 @@ export type MusicTrack = {
   coverUrl: string;
   duration: string;
   plays: number;
+  audioUrl: string; // New: Unique audio URL for each track
 };
 
 export type MusicCategory = {
